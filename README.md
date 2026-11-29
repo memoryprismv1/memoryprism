@@ -24,6 +24,27 @@ Memory Prism helps construct that structure. It does not replace domain expertis
 
 The published **Framework** is the primary source. Everything else here is a companion tool for applying it.
 
+## How it is meant to be used
+
+Memory Prism supports **person-led, assistant-led and mixed inquiry**.
+
+- **Person-led:** You bring the question and do the reasoning. The assistant acts as the research arm: checking evidence, supplying domain knowledge and reporting what exists, does not exist or remains unknown.
+- **Assistant-led:** The assistant conducts the inquiry using Memory Prism to structure the investigation, pursue the next useful research step and keep evidence distinct from inference.
+- **Mixed:** The person and assistant share the investigation. The person can redirect, challenge assumptions or contribute observations while the assistant supplies research and analysis.
+
+In every mode, answers stay in plain language so effort goes into thinking, not decoding jargon. Guidance for person-led use: [person-led use](skill/memory-prism/references/person-led.md).
+
+## What the tests show so far
+
+The repository holds 80+ test records across biology, materials, machines, software, infrastructure, ocean engineering and finance. Early tests suggest strengths in:
+
+- **Deconstruction:** identifying what matters in a system, what it depends on and where vulnerabilities may lie.
+- **Viability reviews:** checking whether a paper design can meet its own operating costs before it is built.
+- **Numbers and procedures:** exact values and step order remain weaker and need domain sources.
+- **Structural diagnosis, not prediction.** Given a setup under stress, MP can help show where the load sits and how it might give way under stated conditions. It does not predict triggers, timing or people's choices. It is an X-ray, not a crystal ball.
+
+These are emerging patterns in the test records, not established performance claims. Most records are single runs and self-scored; a few are isolated and blind-scored. Read them as evidence in progress, not proof. Index: [development log](tests/records/DEVELOPMENT_LOG.md).
+
 ## Start here
 
 | I want to… | Go to |
@@ -32,7 +53,8 @@ The published **Framework** is the primary source. Everything else here is a com
 | Get traction on an unfamiliar topic | [Starter Kit checklist v1.1](starter-kit/Memory-Prism-Starter-Kit-Checklist-v1.1.md) |
 | See the seven optional lenses | [The seven lenses](docs/seven-lenses.md) |
 | Use it without over-applying it | [How to use Memory Prism](docs/using-memory-prism.md) |
-| Use it with an AI assistant | [Skill package](skill/README.md) |
+| Use it with an AI assistant | [Skill package](skill/README.md) · [Person-led use](skill/memory-prism/references/person-led.md) |
+| See what it found in practice | [Test records](tests/records/DEVELOPMENT_LOG.md) · [Finance structure test](tests/records/finance-structure-blind-test-2026-11-29.md) · [Session findings](docs/session-findings-2026-11-26.md) |
 | Run or score the tests | [Tests](tests/README.md) · [Daily protocol](tests/daily/README.md) · [Scoring](tests/daily/SCORING.md) |
 | Check what was verified against the sources | [Checklist verification](docs/checklist-verification.md) |
 

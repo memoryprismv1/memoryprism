@@ -149,7 +149,12 @@ new = [p for p in present if (d := re.search(r"(\d{4}-\d{2}-\d{2})\.md$", p)) an
 if not new:
     ok("no such records yet")
 for n in sorted(new):
-    (ok if pat.search((RECORDS / n).read_text()) else fail)(f"{n}: SCORES line")
+    record_text = (RECORDS / n).read_text()
+    if re.search(r"^TEST_TYPE: finance-structure-blind\s*$", record_text, re.M):
+        finance_pat = re.compile(r"^FINANCE_SCORES: \d+/\d+; scorer=[A-Za-z0-9 -]+; blind=(yes|no|partial)\s*$", re.M)
+        (ok if finance_pat.search(record_text) else fail)(f"{n}: FINANCE_SCORES line")
+    else:
+        (ok if pat.search(record_text) else fail)(f"{n}: SCORES line")
 
 print()
 if failures:
