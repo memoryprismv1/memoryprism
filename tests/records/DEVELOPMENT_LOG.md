@@ -111,6 +111,9 @@
 
 - [Wheel Design Structural Tests](wheel_design_structural_tests_2026-11-28.md) — Test collection MP-WHEELS-2026-11-28; two assistant-led batches covering five initial wheel architectures and six harder vehicle/tyre cases. Records coupled-system constraints, operating-envelope mismatch, service-network dependencies, application mismatch and evidence-specificity limits. Includes retrospective source checks and a user-supplied observational transfer from long cargo-hauler turns; explicitly not a blind or predictive-accuracy test.
 
+- [Shape Memory in Nitinol: Reversible Crystal Transformation](shape_memory_nitinol_reversible_crystal_transformation_2026-11-29.md) — Test MP-2026-11-29-01; assistant-generated synthesis, single MP-guided condition. Explains one-way shape recovery through martensite variant reorientation and reverse transformation; distinguishes two-way memory and superelasticity. Scores: IQ 10/12, MPF 11/12; self-scored, same-context, unblinded. Limits: literature/FDA guidance review, no material experiment.
+- [Software Daily Test: Write Skew and Cross-Row Invariants](software_write_skew_cross_row_invariants_2026-11-29.md) — Test MP-SOFTWARE-2026-11-29-01; standards-grounded scenario, single MP-guided condition. Shows how snapshot-consistent transactions updating different rows can jointly violate an invariant; PostgreSQL Serializable detects anomalies and requires whole-transaction retry. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: PostgreSQL docs, illustrative scenario, no live database.
+
 ## Collection rule
 
 One substantive experiment per file. Keep transfer checks and related observations inside their parent experiment record. Batch collation and cumulative topic reports belong to downstream peer-review/reporting bots, not the daily test collector.
