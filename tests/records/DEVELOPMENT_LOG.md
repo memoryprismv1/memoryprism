@@ -116,6 +116,9 @@
 
 - [Finance Structure → Outcome Test — Claude self-test](finance-structure-blind-test-2026-11-29.md) — AI-led, context-isolated finance inquiry. Round 1 contaminated by recognition; Round 2 revised to 40/45 across five retained cases after excluding an unsubstantiated stablecoin-redemption event. Claude authored packets and self-tested/self-scored; outcome-known packet construction, missing frozen hashes/key/raw responses, and no plain-method baseline limit the result. Exploratory structural evidence, not predictive-accuracy proof.
 
+- [Hummingbird Hovering: Aerodynamic Support Across the Wingbeat](hummingbird_hovering_aerodynamic_support_2026-11-30.md) — Test MP-2026-11-30-01; assistant-generated literature synthesis, single MP-guided condition. Wake measurements in rufous hummingbirds found approximately 75% of weight support on the downstroke and 25% on the upstroke; wing inversion is a proposed contributor. Scores: IQ 10/12, MPF 11/12; self-scored, same-context, unblinded. Limits: one species/study, no new flight experiment.
+- [Software Daily Test: TLS Certificate Rotation Across Trust States](software_tls_certificate_rotation_trust_states_2026-11-30.md) — Test MP-SOFTWARE-2026-11-30-01; assistant-generated official-documentation synthesis, single MP-guided condition. Separates leaf-certificate reload from root-anchor migration; trust overlap and adoption checks matter, and “no downtime” can still require staged restarts. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: Spring Boot/Linkerd documentation, no live TLS deployment.
+
 ## Collection rule
 
 One substantive experiment per file. Keep transfer checks and related observations inside their parent experiment record. Batch collation and cumulative topic reports belong to downstream peer-review/reporting bots, not the daily test collector.
