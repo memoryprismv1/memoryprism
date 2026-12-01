@@ -12,7 +12,7 @@ Two separate Ollama experiments. Neither uses the Peer Review skill. Scenario A 
 The supplied README was intentionally excluded.
 
 ## Requirements
-Python 3.10+, Ollama running locally, and two models pulled in Ollama:
+GitHub Actions installs Ollama on an Ubuntu runner. For manual runs, open Actions → Two-AI Memory Prism Ollama experiments → Run workflow. Choose the AI A and AI B model tags. Defaults are `qwen2.5:3b` and `llama3.2:3b`.
 \`\`\`bash
 python -m pip install -r requirements.txt
 ollama pull MODEL_A
@@ -47,4 +47,4 @@ Outputs: \`outputs/scenario-b/ai-a-source-records.json\`, \`handshakes.json\`, \
 - Invalid MP records get up to two schema-correction attempts; raw responses are retained. A remaining validation error stops the batch.
 - Schema validity is not factual verification. Scenario A scores are model judgements, not ground truth. Scenario B schema validity does not prove its reconstruction is correct.
 - Record exact Ollama version, model tags, quantisation and hardware when comparing runs. The manifest records model tags, endpoint, timestamps, conditions and export hash.
-- The local runner cannot be executed from GitHub; run it on the machine hosting Ollama.
+- The runner is invoked by GitHub Actions; it can also be run manually on a machine hosting Ollama.
