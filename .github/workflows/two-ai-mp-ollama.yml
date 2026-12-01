@@ -1,0 +1,134 @@
+name: Two-AI Memory Prism Ollama experiments
+
+on:
+  push:
+    branches:
+      - experiment/two-ai-mp-batch
+    paths:
+      - "tests/two_ai_batch/**"
+      - ".github/workflows/two-ai-mp-ollama.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tests/two_ai_batch/**"
+      - ".github/workflows/two-ai-mp-ollama.yml"
+  workflow_dispatch:
+    inputs:
+      model_a:
+        description: Ollama model for AI A
+        required: true
+        default: qwen2.5:3b
+        type: string
+      model_b:
+        description: Ollama model for AI B
+        required: true
+        default: llama3.2:3b
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: two-ai-mp-ollama-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-two-scenarios:
+    name: Run Scenario A then Scenario B on GitHub runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      OLLAMA_HOST: http://127.0.0.1:11434
+      OLLAMA_MODEL_A: \${{ inputs.model_a || 'qwen2.5:3b' }}
+      OLLAMA_MODEL_B: \${{ inputs.model_b || 'llama3.2:3b' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Check out experimental branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tests/two_ai_batch/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tests/two_ai_batch/requirements.txt
+
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
+          for attempt in $(seq 1 60); do
+            if curl -fsS "$OLLAMA_HOST/api/tags" >/dev/null; then
+              echo "Ollama server is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/ollama.log"
+          echo "Ollama did not become ready." >&2
+          exit 1
+
+      - name: Pull AI models
+        run: |
+          ollama pull "$OLLAMA_MODEL_A"
+          ollama pull "$OLLAMA_MODEL_B"
+          ollama list
+
+      - name: Validate supplied schemas and example fixture
+        working-directory: tests/two_ai_batch
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          root = Path(".")
+          mp = json.loads((root / "fixtures/mp-response.schema.json").read_text())
+          example = json.loads((root / "fixtures/mp-response.example.json").read_text())
+          Draft202012Validator.check_schema(mp)
+          if example.get("object_type") == "record":
+              Draft202012Validator(mp).validate(example)
+          score = json.loads((root / "schemas/scenario-a-score.schema.json").read_text())
+          handshake = json.loads((root / "schemas/handshake.schema.json").read_text())
+          Draft202012Validator.check_schema(score)
+          Draft202012Validator.check_schema(handshake)
+          json.loads((root / "queries.json").read_text())
+          print("MP schema, example, score schema, handshake schema and query JSON validated.")
+          PY
+          python -m py_compile run_experiments.py
+
+      - name: Run Scenario A — AI B scores and exports
+        working-directory: tests/two_ai_batch
+        run: python run_experiments.py scenario-a
+
+      - name: Run Scenario B — AI B reconstructs and continues
+        working-directory: tests/two_ai_batch
+        run: python run_experiments.py scenario-b
+
+      - name: Export both experiment logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: two-ai-mp-ollama-\${{ github.run_id }}-\${{ github.run_attempt }}
+          path: |
+            tests/two_ai_batch/outputs/
+            \${{ runner.temp }}/ollama.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Record runner and model metadata
+        if: always()
+        run: |
+          {
+            echo "## Ollama experiment environment"
+            echo "- Runner: $RUNNER_OS / $ImageOS"
+            echo "- AI A model: $OLLAMA_MODEL_A"
+            echo "- AI B model: $OLLAMA_MODEL_B"
+            echo "- Ollama version: $(ollama --version 2>&1 || true)"
+            echo "- Python: $(python --version 2>&1)"
+            echo "- Run ID: $GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"
