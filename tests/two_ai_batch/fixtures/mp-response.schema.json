@@ -997,4 +997,54 @@
         },
         "aligned_by": {
           "$ref": "#/$defs/participant_id"
+        },        "independent_count_note": {
+          "type": "string",
+          "description": "Agreement count is not proof; note shared model family or shared inputs."
         },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "glossary": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "schema_version",
+        "terms"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "glossary"
+        },
+        "schema_version": {
+          "const": "1.3"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "term",
+              "plain_meaning"
+            ],
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "plain_meaning": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
