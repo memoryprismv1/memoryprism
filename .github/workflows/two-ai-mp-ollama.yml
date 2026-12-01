@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: two-ai-mp-ollama-\${{ github.ref }}
+  group: two-ai-mp-ollama-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -39,8 +39,8 @@ jobs:
     timeout-minutes: 360
     env:
       OLLAMA_HOST: http://127.0.0.1:11434
-      OLLAMA_MODEL_A: \${{ inputs.model_a || 'qwen2.5:3b' }}
-      OLLAMA_MODEL_B: \${{ inputs.model_b || 'llama3.2:3b' }}
+      OLLAMA_MODEL_A: ${{ inputs.model_a || 'qwen2.5:3b' }}
+      OLLAMA_MODEL_B: ${{ inputs.model_b || 'llama3.2:3b' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Check out experimental branch
@@ -113,10 +113,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: two-ai-mp-ollama-\${{ github.run_id }}-\${{ github.run_attempt }}
+          name: two-ai-mp-ollama-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             tests/two_ai_batch/outputs/
-            \${{ runner.temp }}/ollama.log
+            ${{ runner.temp }}/ollama.log
           if-no-files-found: warn
           retention-days: 30
 
