@@ -90,10 +90,12 @@ jobs:
           mp = json.loads((root / "fixtures/mp-response.schema.json").read_text())
           example = json.loads((root / "fixtures/mp-response.example.json").read_text())
           Draft202012Validator.check_schema(mp)
+          Draft202012Validator(mp).validate(example)
           records = example if isinstance(example, list) else [example]
+          record_schema = {"$schema": mp["$schema"], "$defs": mp["$defs"], "$ref": "#/$defs/record"}
           for record in records:
               if record.get("object_type") == "record":
-                  Draft202012Validator(mp).validate(record)
+                  Draft202012Validator(record_schema).validate(record)
           score = json.loads((root / "schemas/scenario-a-score.schema.json").read_text())
           handshake = json.loads((root / "schemas/handshake.schema.json").read_text())
           Draft202012Validator.check_schema(score)
