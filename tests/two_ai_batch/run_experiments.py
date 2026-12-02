@@ -130,7 +130,7 @@ def scenario_b(ma,mb,timeout):
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("scenario",choices=["scenario-a","scenario-b"])
     p.add_argument("--model-a",default=os.getenv("OLLAMA_MODEL_A")); p.add_argument("--model-b",default=os.getenv("OLLAMA_MODEL_B"))
-    p.add_argument("--timeout",type=int,default=900); a=p.parse_args()
+    p.add_argument("--timeout",type=int,default=3600); a=p.parse_args()
     if not a.model_a or not a.model_b: p.error("Set OLLAMA_MODEL_A and OLLAMA_MODEL_B or pass --model-a/--model-b.")
     (scenario_a if a.scenario=="scenario-a" else scenario_b)(a.model_a,a.model_b,a.timeout)
 
