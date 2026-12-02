@@ -62,27 +62,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r tests/two_ai_batch/requirements.txt
 
-      - name: Install Ollama
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          (ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
-          for attempt in $(seq 1 60); do
-            if curl -fsS "$OLLAMA_HOST/api/tags" >/dev/null; then
-              echo "Ollama server is ready."
-              exit 0
-            fi
-            sleep 2
-          done
-          cat "$RUNNER_TEMP/ollama.log"
-          echo "Ollama did not become ready." >&2
-          exit 1
-
-      - name: Pull AI models
-        run: |
-          ollama pull "$OLLAMA_MODEL_A"
-          ollama pull "$OLLAMA_MODEL_B"
-          ollama list
-
       - name: Validate supplied schemas and example fixture
         working-directory: tests/two_ai_batch
         run: |
@@ -108,6 +87,27 @@ jobs:
           print("MP export schema, record examples, score schema, handshake schema and query JSON validated.")
           PY
           python -m py_compile run_experiments.py
+
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
+          for attempt in $(seq 1 60); do
+            if curl -fsS "$OLLAMA_HOST/api/tags" >/dev/null; then
+              echo "Ollama server is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/ollama.log"
+          echo "Ollama did not become ready." >&2
+          exit 1
+
+      - name: Pull AI models
+        run: |
+          ollama pull "$OLLAMA_MODEL_A"
+          ollama pull "$OLLAMA_MODEL_B"
+          ollama list
 
       - name: Run selected experiment
         working-directory: tests/two_ai_batch
