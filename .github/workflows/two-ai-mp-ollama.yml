@@ -29,12 +29,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: two-ai-mp-ollama-\${{ github.ref }}
+  group: two-ai-mp-ollama-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   run-experiment:
-    name: Run \${{ matrix.scenario }} independently
+    name: Run ${{ matrix.scenario }} independently
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -43,8 +43,8 @@ jobs:
         scenario: [scenario-a, scenario-b]
     env:
       OLLAMA_HOST: http://127.0.0.1:11434
-      OLLAMA_MODEL_A: \${{ inputs.model_a || 'qwen2.5:3b' }}
-      OLLAMA_MODEL_B: \${{ inputs.model_b || 'llama3.2:3b' }}
+      OLLAMA_MODEL_A: ${{ inputs.model_a || 'qwen2.5:3b' }}
+      OLLAMA_MODEL_B: ${{ inputs.model_b || 'llama3.2:3b' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Check out experimental branch
@@ -113,16 +113,16 @@ jobs:
         working-directory: tests/two_ai_batch
         run: python run_experiments.py "$SCENARIO" --timeout 3600
         env:
-          SCENARIO: \${{ matrix.scenario }}
+          SCENARIO: ${{ matrix.scenario }}
 
       - name: Export experiment logs and raw model responses
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: two-ai-mp-\${{ matrix.scenario }}-\${{ github.run_id }}-\${{ github.run_attempt }}
+          name: two-ai-mp-${{ matrix.scenario }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             tests/two_ai_batch/outputs/
-            \${{ runner.temp }}/ollama.log
+            ${{ runner.temp }}/ollama.log
           if-no-files-found: warn
           retention-days: 30
 
@@ -140,4 +140,4 @@ jobs:
             echo "- Run ID: $GITHUB_RUN_ID"
           } >> "$GITHUB_STEP_SUMMARY"
         env:
-          SCENARIO: \${{ matrix.scenario }}
+          SCENARIO: ${{ matrix.scenario }}
