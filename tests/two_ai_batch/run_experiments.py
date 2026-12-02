@@ -54,6 +54,7 @@ def initial(q,model,scenario,rawdir,timeout):
     qid=q["query_id"]
     meta={"object_type":"record","schema_version":"1.3","record_id":qid+"-A-s0","query_id":qid,
       "stage":0,"stage_label":"initial","created_at":now(),
+      "query":{"text":q["query"],"asked_by":"owner"},
       "participants":[{"id":"owner","kind":"human","role":"owner"},{"id":"ai-a","kind":"ai","role":"solver","name":"AI A","model":model,"provider":"Ollama","model_family":model.split(":")[0]}],
       "responder":{"participant_id":"ai-a","method":"mp","mp_version":"checklist-v1.1"},
       "run":{"run_id":qid+"-"+scenario,"condition_id":qid+"-"+scenario,"run_index":1,"prompt_sha256":sha(user),
@@ -76,6 +77,7 @@ def scenario_a(ma,mb,timeout):
     for i,q in enumerate(CASES["scenario_a"],1):
         print(f"[A {i}/{len(CASES['scenario_a'])}] AI A {q['query_id']}",flush=True)
         a=initial(q,ma,"scenario-a",raw,timeout); a_records.append(a)
+        save(dest/"ai-a-records.json",a_records)
         user="CASE:\n"+q["query"]+"\nFOCUS:\n"+json.dumps(q["scoring_focus"])+"\nDIMENSIONS:\n"+json.dumps(criteria)+"\nAI A RECORD:\n"+json.dumps(a,ensure_ascii=False)+"\nScore 0-2 per dimension; total available 12. Cite locators."
         meta={"schema_version":"1.0","query_id":q["query_id"],"source_record_id":a["record_id"],"scorer":mb}
         print(f"[A {i}/{len(CASES['scenario_a'])}] AI B scores {q['query_id']}",flush=True)
@@ -98,6 +100,7 @@ def scenario_b(ma,mb,timeout):
         qid=q["query_id"]
         print(f"[B {i}/{len(CASES['scenario_b'])}] AI A source {qid}",flush=True)
         a=initial(q,ma,"scenario-b",raw,timeout); a_records.append(a)
+        save(dest/"ai-a-source-records.json",a_records)
         carry=["Decision "+d.get("id","")+": "+d.get("text","") for d in a.get("decisions",[]) if d.get("status")=="active"]
         carry += ["Source-backed claim "+c.get("id","")+": "+c.get("text","") for c in a.get("claims",[]) if c.get("status")=="exists" and c.get("source_ids")]
         unresolved=[g.get("text","") for g in a.get("gaps",[])]
