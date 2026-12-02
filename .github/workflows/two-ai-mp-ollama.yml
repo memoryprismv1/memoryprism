@@ -29,18 +29,22 @@ permissions:
   contents: read
 
 concurrency:
-  group: two-ai-mp-ollama-${{ github.ref }}
+  group: two-ai-mp-ollama-\${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  run-two-scenarios:
-    name: Run Scenario A then Scenario B on GitHub runner
+  run-experiment:
+    name: Run \${{ matrix.scenario }} independently
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [scenario-a, scenario-b]
     env:
       OLLAMA_HOST: http://127.0.0.1:11434
-      OLLAMA_MODEL_A: ${{ inputs.model_a || 'qwen2.5:3b' }}
-      OLLAMA_MODEL_B: ${{ inputs.model_b || 'llama3.2:3b' }}
+      OLLAMA_MODEL_A: \${{ inputs.model_a || 'qwen2.5:3b' }}
+      OLLAMA_MODEL_B: \${{ inputs.model_b || 'llama3.2:3b' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Check out experimental branch
@@ -101,26 +105,24 @@ jobs:
           Draft202012Validator.check_schema(score)
           Draft202012Validator.check_schema(handshake)
           json.loads((root / "queries.json").read_text())
-          print("MP schema, example, score schema, handshake schema and query JSON validated.")
+          print("MP export schema, record examples, score schema, handshake schema and query JSON validated.")
           PY
           python -m py_compile run_experiments.py
 
-      - name: Run Scenario A — AI B scores and exports
+      - name: Run selected experiment
         working-directory: tests/two_ai_batch
-        run: python run_experiments.py scenario-a
+        run: python run_experiments.py "$SCENARIO" --timeout 3600
+        env:
+          SCENARIO: \${{ matrix.scenario }}
 
-      - name: Run Scenario B — AI B reconstructs and continues
-        working-directory: tests/two_ai_batch
-        run: python run_experiments.py scenario-b
-
-      - name: Export both experiment logs
+      - name: Export experiment logs and raw model responses
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: two-ai-mp-ollama-${{ github.run_id }}-${{ github.run_attempt }}
+          name: two-ai-mp-\${{ matrix.scenario }}-\${{ github.run_id }}-\${{ github.run_attempt }}
           path: |
             tests/two_ai_batch/outputs/
-            ${{ runner.temp }}/ollama.log
+            \${{ runner.temp }}/ollama.log
           if-no-files-found: warn
           retention-days: 30
 
@@ -129,6 +131,7 @@ jobs:
         run: |
           {
             echo "## Ollama experiment environment"
+            echo "- Scenario: $SCENARIO"
             echo "- Runner: $RUNNER_OS / $ImageOS"
             echo "- AI A model: $OLLAMA_MODEL_A"
             echo "- AI B model: $OLLAMA_MODEL_B"
@@ -136,3 +139,5 @@ jobs:
             echo "- Python: $(python --version 2>&1)"
             echo "- Run ID: $GITHUB_RUN_ID"
           } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          SCENARIO: \${{ matrix.scenario }}
