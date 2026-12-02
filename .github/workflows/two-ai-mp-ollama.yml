@@ -1,12 +1,6 @@
 name: Two-AI Memory Prism Ollama experiments
 
 on:
-  push:
-    branches:
-      - experiment/two-ai-mp-batch
-    paths:
-      - "tests/two_ai_batch/**"
-      - ".github/workflows/two-ai-mp-ollama.yml"
   pull_request:
     branches: [main]
     paths:
@@ -29,8 +23,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: two-ai-mp-ollama-${{ github.ref }}
-  cancel-in-progress: false
+  group: two-ai-mp-ollama-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   run-experiment:
