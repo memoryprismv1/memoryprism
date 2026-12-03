@@ -126,6 +126,10 @@
 - [Booming Sand Dunes: How Sliding Grains Produce a Sustained Tone](booming_sand_dunes_grain_synchronisation_2026-12-02.md) — Test MP-2026-12-02-01; assistant-generated literature synthesis. Separates grain-motion synchronisation from a proposed dune waveguide that may select frequency; their relationship remains unresolved. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: two principal studies, no new avalanche or acoustic experiment.
 - [Software Daily Test: SQLite WAL Growth and Checkpoint Starvation](software_sqlite_wal_checkpoint_starvation_2026-12-02.md) — Test MP-SOFTWARE-2026-12-02-01; assistant-generated official-documentation synthesis. Distinguishes partial checkpoint progress, WAL reset eligibility and physical file truncation; identifies reader starvation alongside disabled auto-checkpointing and large writes. Scores: IQ 11/12, MPF 12/12; self-scored, same-context, unblinded. Limits: no live database or concurrent workload.
 
+- [Mangroves: How Forests Build and Maintain Intertidal Land](mangrove_sediment_retention_surface_elevation_2026-12-03.md) — Test MP-2026-12-03-01; assistant-generated synthesis; single MP-guided condition. Separates sediment trapping from net surface-elevation gain, including subsurface loss and site-dependent sediment supply. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: literature review, no field measurements.
+
+- [Software Daily Test: DNS Records Changed but Clients Still Reach the Old Address](software_dns_stale_answers_after_record_change_2026-12-03.md) — Test MP-SOFTWARE-2026-12-03-01; standards-grounded scenario; single MP-guided condition. Separates positive caching, serve-stale, negative caching, authoritative disagreement and client-side state. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: no live DNS environment or packet capture.
+
 ## Collection rule
 
 One substantive experiment per file. Keep transfer checks and related observations inside their parent experiment record. Batch collation and cumulative topic reports belong to downstream peer-review/reporting bots, not the daily test collector.
