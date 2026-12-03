@@ -130,6 +130,8 @@
 
 - [Software Daily Test: DNS Records Changed but Clients Still Reach the Old Address](software_dns_stale_answers_after_record_change_2026-12-03.md) — Test MP-SOFTWARE-2026-12-03-01; standards-grounded scenario; single MP-guided condition. Separates positive caching, serve-stale, negative caching, authoritative disagreement and client-side state. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: no live DNS environment or packet capture.
 
+- [Bat Wing Membrane: Predicting the Missing Control Machinery](bat_wing_membrane_control_prediction_2026-12-03.md) — Test MP-2026-12-03-02; assistant-generated synthesis, single MP-guided condition. Skeleton-and-movement predictions identified anisotropic membrane reinforcement, local tensioning muscles, tendon elasticity and sensory structures; passive aeroelasticity remains part of the explanation. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: literature audit, no independent prediction trial or new flight experiment.
+
 ## Collection rule
 
 One substantive experiment per file. Keep transfer checks and related observations inside their parent experiment record. Batch collation and cumulative topic reports belong to downstream peer-review/reporting bots, not the daily test collector.
