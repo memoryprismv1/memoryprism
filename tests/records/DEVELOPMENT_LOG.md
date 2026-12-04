@@ -132,6 +132,10 @@
 
 - [Bat Wing Membrane: Predicting the Missing Control Machinery](bat_wing_membrane_control_prediction_2026-12-03.md) — Test MP-2026-12-03-02; assistant-generated synthesis, single MP-guided condition. Skeleton-and-movement predictions identified anisotropic membrane reinforcement, local tensioning muscles, tendon elasticity and sensory structures; passive aeroelasticity remains part of the explanation. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: literature audit, no independent prediction trial or new flight experiment.
 
+
+- [Mandarin Third-Tone Sandhi: A Sound Change Shaped by Its Neighbour](mandarin_third_tone_sandhi_context_2026-12-04.md) — Test MP-2026-12-04-01; assistant-generated literature synthesis, single MP-guided condition. Separates lexical tone, surface realisation, listener interpretation and communicative adaptation. Scores: IQ 11/12, MPF 11/12; self-scored, same-context, unblinded. Limits: Mandarin variety and prosodic context matter; no new speech experiment.
+- [RabbitMQ Poison Messages: When Retrying Becomes a Failure Loop](software_rabbitmq_poison_message_retries_2026-12-04.md) — Test MP-SOFTWARE-2026-12-04-01; assistant-generated official-documentation synthesis, single MP-guided condition. Separates poison-message loops from dependency slowdown and acknowledgement gaps; bounds retries and treats dead-letter recovery as a separate reliability problem. Scores: IQ 11/12, MPF 12/12; self-scored, same-context, unblinded. Limits: version-sensitive; no live broker or fault injection.
+
 ## Collection rule
 
 One substantive experiment per file. Keep transfer checks and related observations inside their parent experiment record. Batch collation and cumulative topic reports belong to downstream peer-review/reporting bots, not the daily test collector.
