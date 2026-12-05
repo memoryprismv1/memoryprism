@@ -94,7 +94,6 @@ Record accepted/rejected requests, active family token, revocation, client-held 
 1. RFC 9700, *Best Current Practice for OAuth 2.0 Security*, §§2.2 and 4.14. https://www.rfc-editor.org/rfc/rfc9700.html
 2. RFC 6749, *The OAuth 2.0 Authorization Framework*. https://www.rfc-editor.org/rfc/rfc6749
 3. RFC 6819, *OAuth 2.0 Threat Model and Security Considerations*. https://datatracker.ietf.org/doc/html/rfc6819
-4. RFC 10017, *OAuth 2.0 for Browser-Based Applications*, August 2026. https://www.rfc-editor.org/rfc/rfc10017.html
 
 ## Score sheet
 
