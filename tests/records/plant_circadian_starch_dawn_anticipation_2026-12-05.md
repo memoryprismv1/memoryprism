@@ -49,7 +49,7 @@ The exact molecular mechanism integrating starch amount and clock phase is not f
 
 ### 3. The Board can change during the night
 
-An unexpected early dark period, an extended night, altered irradiance before dusk, and temperature changes are not equivalent disturbances. The plant's response depends on its carbon status and environmental regime. In carbon-limited Arabidopsis, starch degradation can remain paced to the anticipated dawn even after substantial changes in night temperature, while other growth and carbon-demand conditions can alter the relationship.
+An unexpected early dark period, an extended night and altered irradiance before dusk are not equivalent disturbances. The plant's response depends on its carbon status and environmental regime. The experiments support adjustment to night length and available starch; they do not establish one universal response across temperatures, species or growth conditions.
 
 The same internal timing machinery therefore operates within a changing Board. The clock is not itself the Board; it is a persistent internal state that helps regulate activity under Board conditions.
 
