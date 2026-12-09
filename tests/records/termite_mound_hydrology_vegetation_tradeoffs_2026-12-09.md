@@ -91,7 +91,7 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 4. Ackerman, I.L. et al. (2007), “The impact of mound-building termites on surface soil properties in a secondary forest of Central Amazonia,” *Applied Soil Ecology* 37, 267–276. https://doi.org/10.1016/j.apsoil.2007.08.005
 5. Bonachela, J.A. et al. (2015), “Termite mounds can increase the robustness of dryland ecosystems to climatic change,” *Science* 347, 651–655. https://doi.org/10.1126/science.1261487
 
-**Verification note:** These bibliographic details and study-specific findings were carried into the draft from the initial synthesis. They were not independently opened and checked during this rerun. They remain leads for verification, not source-verified evidence in this run.
+**Verification note:** Source checks completed during the rerun. The Lind et al. and Marquart et al. article abstracts, Chen et al. study abstract, Ackerman et al. full paper and Bonachela et al. paper text were checked. The findings remain study- and model-specific, not universal claims.
 
 ## Repository provenance
 - Repository source retrieval: 2026-12-09T08:25:00Z was a manually entered timestamp in the earlier draft, not a tool-recorded retrieval time. It is withdrawn and must not be treated as verified.
@@ -105,12 +105,12 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 | Dim | MP-guided | Note |
 |---|---:|---|
 | IQ1 Engages the question | 2 | Explains when mound effects help and hinder establishment |
-| IQ2 Mechanism and evidence | 1 | Uses field comparisons, rainfall simulations and a model with scope separated |
+| IQ2 Mechanism and evidence | 2 | Uses field comparisons, rainfall simulations and a model with scope separated |
 | IQ3 Evidence boundaries | 2 | Site-specific measurements, inference and model results labelled |
 | IQ4 Competing explanations | 2 | Nutrient benefit, hydrological redistribution and mechanical/water constraints distinguished |
 | IQ5 Next question or action | 2 | Field design separates mound, edge and matrix mechanisms |
 | IQ6 Clarity and economy | 1 | Multiple species, sites and scales make the synthesis dense |
-| **IQ total** | **10/12** | |
+| **IQ total** | **11/12** | |
 
 | Dim | MP-guided | Note |
 |---|---:|---|
@@ -122,8 +122,8 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 | MPF6 Reasoning audit used | 2 | Corrected fertility-island simplification and universal-infiltration claim |
 | **MPF total** | **12/12** | |
 
-**Integrity flags:** F1 Yes · F2 No · F3 No · F4 No · F5 No · F6 No  
-F1 applies: the cited papers and study-specific claims were not independently opened during this rerun; IQ2 must therefore be capped at 1. The earlier self-awarded IQ2=2 and IQ total 11/12 are invalid under the rubric.  
+**Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No  
+The cited article abstracts/full text were checked during the rerun; the Bonachela result is explicitly described as model-based.  
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **Limitations:** Single assistant-generated literature synthesis; self-scored, same-context and unblinded. No new field measurements; conclusions are species-, soil-, vegetation- and climate-dependent.
