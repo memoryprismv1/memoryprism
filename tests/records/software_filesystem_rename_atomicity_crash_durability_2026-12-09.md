@@ -56,9 +56,9 @@ The file sync makes the replacement's contents durable before the name is switch
 
 Suppose the temporary file was written and fsync() succeeded, then rename() returned successfully, but power failed before the parent directory was synchronized. Running processes saw the new name atomically. After reboot, however, the namespace change may not be durable. What is recovered depends on filesystem crash-consistency guarantees and implementation.
 
-This is not merely theoretical. The CrashMonkey/Ace study found real Linux filesystem crash-consistency bugs, including btrfs workloads where a crash could lose both the old and replacement paths around a rename. The reported workload included a sync of an unrelated sibling file, illustrating that persistence dependencies are not always obvious from the application's local operation sequence.
+CrashMonkey/Ace found real Linux filesystem crash-consistency bugs. One reported btrfs workload created A/bar and synchronized it, created B/bar, renamed B/bar over A/bar, then created and synchronized sibling A/foo and synchronized directory A before a simulated power loss. On the tested kernel (4.16.0-041600-generic), recovery lost both the destination A/bar and source B/bar: the rename did not take effect, but the destination was deleted. The sibling-file sync is a useful warning that persistence dependencies can be non-local.
 
-The paper's finding is a filesystem bug under its tested kernel and workload, not a claim that all btrfs versions or all filesystems routinely lose both files. The general lesson is that an API's intended guarantee and a filesystem's crash-recovery implementation must both be verified.
+This is a specific historical btrfs bug/workload, not a claim that current btrfs versions or all filesystems routinely lose both files. The general lesson is that an API's intended guarantee and a filesystem's crash-recovery implementation must both be verified.
 
 ### 4. close() and process termination are not durability barriers
 
@@ -92,7 +92,7 @@ No live filesystem or crash-injection test was run for this record.
 1. Initial shortcut: treat atomic rename as meaning the replacement is safely saved.
 2. API check: Linux rename(2) defines atomic replacement for concurrent pathname lookup; it does not promise stable-storage durability.
 3. Persistence correction: fsync(file) and fsync(parent directory) cover different state; syncing file contents alone does not necessarily persist the name.
-4. Crash-evidence check: CrashMonkey/Ace found real rename and fsync crash-consistency bugs, including a btrfs case with a non-obvious sibling-file sync dependency.
+4. Crash-evidence check: the reproduced btrfs workload lost both the destination and source pathname after rename; a sibling-file sync preceded the crash.
 5. Test-boundary correction: SIGKILL tests process failure, not power-loss persistence; use a storage crash harness and record the actual filesystem/device configuration.
 
 This is an ordered summary of observable research decisions, not a verbatim internal-reasoning transcript.
@@ -101,8 +101,7 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 1. Linux man-pages, rename(2), Linux man-pages 6.18 (2026-02-08). https://man7.org/linux/man-pages/man2/rename.2.html
 2. Linux man-pages, fsync(2), Linux man-pages 6.18 (2026-02-08). https://man7.org/linux/man-pages/man2/fsync.2.html
 3. Mohan, J. et al. (2018), “Finding Crash-Consistency Bugs with Bounded Black-Box Crash Testing,” OSDI 2018, pp. 33–50. https://www.usenix.org/conference/osdi18/presentation/mohan
-4. Linux kernel documentation, “ext4 General Information,” auto_da_alloc and data modes. https://www.kernel.org/doc/html/latest/admin-guide/ext4.html
-5. Ts'o, T. (2009), “How to (Not) Lose Your Data,” Ottawa Linux Symposium. https://www.kernel.org/doc/ols/2009/ols2009-pages-303-310.pdf
+4. CrashMonkey/Ace, “New bugs reported by CrashMonkey and Ace,” Bug 1: File lost during rename (btrfs, kernel 4.16.0-041600-generic). https://github.com/utsaslab/crashmonkey/blob/master/newBugs.md
 
 ## Repository provenance
 - Retrieved: 2026-12-09T08:25:00Z
