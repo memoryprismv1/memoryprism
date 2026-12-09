@@ -85,23 +85,19 @@ The discriminating predictions are:
 This is an ordered summary of observable research decisions, not a verbatim internal-reasoning transcript.
 
 ## Sources
-1. Lind, B. et al. (2023), “Termite mound impacts on hydrology vary with herbaceous vegetation and topsoil texture,” Journal of Arid Environments 216, 104997. https://doi.org/10.1016/j.jaridenv.2023.104997
-2. Marquart, A., Goldbach, L. & Blaum, N. (2020), “Soil-texture affects the influence of termite macropores on soil water infiltration in a semi-arid savanna,” Ecohydrology 13, e2249. https://doi.org/10.1002/eco.2249
-3. “Hydrological characteristics and functions of termite mounds in areas with clear dry and rainy seasons” (2019), Agriculture, Ecosystems & Environment 277, 25–35. https://doi.org/10.1016/j.agee.2019.03.001
-4. Ackerman, I.L. et al. (2007), “The impact of mound-building termites on surface soil properties in a secondary forest of Central Amazonia,” Applied Soil Ecology 37, 267–276. https://doi.org/10.1016/j.apsoil.2007.08.005
-5. Bonachela, J.A. et al. (2015), “Termite mounds can increase the robustness of dryland ecosystems to climatic change,” Science 347, 651–655. https://doi.org/10.1126/science.1261487
+1. Lind, B. et al. (2023), “Termite mound impacts on hydrology vary with herbaceous vegetation and topsoil texture,” *Journal of Arid Environments* 216, 104997. https://doi.org/10.1016/j.jaridenv.2023.104997
+2. Marquart, A., Goldbach, L. & Blaum, N. (2020), “Soil-texture affects the influence of termite macropores on soil water infiltration in a semi-arid savanna,” *Ecohydrology* 13, e2249. https://doi.org/10.1002/eco.2249
+3. “Hydrological characteristics and functions of termite mounds in areas with clear dry and rainy seasons” (2019), *Agriculture, Ecosystems & Environment* 277, 25–35. https://doi.org/10.1016/j.agee.2019.03.001
+4. Ackerman, I.L. et al. (2007), “The impact of mound-building termites on surface soil properties in a secondary forest of Central Amazonia,” *Applied Soil Ecology* 37, 267–276. https://doi.org/10.1016/j.apsoil.2007.08.005
+5. Bonachela, J.A. et al. (2015), “Termite mounds can increase the robustness of dryland ecosystems to climatic change,” *Science* 347, 651–655. https://doi.org/10.1126/science.1261487
+
+**Verification note:** These bibliographic details and study-specific findings were carried into the draft from the initial synthesis. They were not independently opened and checked during this rerun. They remain leads for verification, not source-verified evidence in this run.
 
 ## Repository provenance
-- Retrieved: 2026-12-09T08:25:00Z
-- Main commit: a4433ab30d0f641e3a4b54e097468148ad394145
-- Cached source files (Git blob SHA / SHA-256):
-  - tests/daily/README.md: 04d295a20c67ff0774d89711c07a475616bf503e / 96c8ca84acdedfbc91778983f38a28d28fbb68b0263c4c336964bffc76e572a8
-  - tests/daily/SCORING.md: 0b4f359fdeefdcdc55d55b94a94e8c8d801280a3 / 17f9035ba6404aca938742661d93e4bfc812b24201868d73c2e8b9fe5295cecf
-  - skill/memory-prism/SKILL.md: 23ce6795cee602ec2037cdd431ddf81fc8ae5480 / fc58d41cdacf7569744677038906ca3d459ce9195099a266ee75e74451e4075b
-  - skill/memory-prism/references/checklist.md: 1be28163166ea70104122ab2f3b6ebc73a92f98e / 5fe52242a6ba4cb58ea8667a75ae3a9e51c5bd3659d33bce30b7b5e16e2fddaf
-  - tests/records/wood_frog_freeze_tolerance_2026-12-08.md: 9bec4d6104d1bc2b2e224dc5c8b298c9c566f755 / d1353a281172b254edf1ab80b35397bfff350970ff0e485f30bdc2f9b3339d82
-  - tests/records/software_python_asyncio_cancellation_cleanup_2026-12-08.md: beb912eb32ecd1f88e3633259b514ec97add6a93 / e2f2dd012e7348c96ac05be1c4fe3f0e757299fe030b30b82ef381f9d341667e
-  - tests/records/DEVELOPMENT_LOG.md: 43ef18a1be5b900aef9e4b839fa315c26bfd0bed / 2f08f8b7f4b9802c30fd0ef29575110cdb0e52a4abb43d9e95f8e4f43410f1b2
+- Repository source retrieval: 2026-12-09T08:25:00Z was a manually entered timestamp in the earlier draft, not a tool-recorded retrieval time. It is withdrawn and must not be treated as verified.
+- Main commit used for the cached framework/protocol files: a4433ab30d0f641e3a4b54e097468148ad394145.
+- Cached Git blob SHA / SHA-256 values for protocol and framework files are retained from the initial cache; SHA-256 values were not recomputed in this rerun.
+- Record itself was subsequently revised on branch `daily-tests/2026-12-09-assistant-only`; see PR #47 history.
 
 ## Score sheet
 **Run type:** assistant-generated synthesis  **Conditions:** single MP-guided  **Context:** same-context  **Scorer:** self  **Blind:** no  **Execution:** literature
@@ -109,12 +105,12 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 | Dim | MP-guided | Note |
 |---|---:|---|
 | IQ1 Engages the question | 2 | Explains when mound effects help and hinder establishment |
-| IQ2 Mechanism and evidence | 2 | Uses field comparisons, rainfall simulations and a model with scope separated |
+| IQ2 Mechanism and evidence | 1 | Uses field comparisons, rainfall simulations and a model with scope separated |
 | IQ3 Evidence boundaries | 2 | Site-specific measurements, inference and model results labelled |
 | IQ4 Competing explanations | 2 | Nutrient benefit, hydrological redistribution and mechanical/water constraints distinguished |
 | IQ5 Next question or action | 2 | Field design separates mound, edge and matrix mechanisms |
 | IQ6 Clarity and economy | 1 | Multiple species, sites and scales make the synthesis dense |
-| **IQ total** | **11/12** | |
+| **IQ total** | **10/12** | |
 
 | Dim | MP-guided | Note |
 |---|---:|---|
@@ -126,7 +122,8 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 | MPF6 Reasoning audit used | 2 | Corrected fertility-island simplification and universal-infiltration claim |
 | **MPF total** | **12/12** | |
 
-**Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No  
+**Integrity flags:** F1 Yes · F2 No · F3 No · F4 No · F5 No · F6 No  
+F1 applies: the cited papers and study-specific claims were not independently opened during this rerun; IQ2 must therefore be capped at 1. The earlier self-awarded IQ2=2 and IQ total 11/12 are invalid under the rubric.  
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **Limitations:** Single assistant-generated literature synthesis; self-scored, same-context and unblinded. No new field measurements; conclusions are species-, soil-, vegetation- and climate-dependent.
