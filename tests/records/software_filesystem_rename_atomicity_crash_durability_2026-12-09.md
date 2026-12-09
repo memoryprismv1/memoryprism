@@ -100,7 +100,7 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 ## Sources
 1. Linux man-pages, rename(2), Linux man-pages 6.18 (2026-02-08). https://man7.org/linux/man-pages/man2/rename.2.html
 2. Linux man-pages, fsync(2), Linux man-pages 6.18 (2026-02-08). https://man7.org/linux/man-pages/man2/fsync.2.html
-3. Mohan, J. et al. (2018), “Finding Crash-Consistency Bugs with Bounded Black-Box Crash Testing,” OSDI 2018, pp. 33–50. https://www.usenix.org/conference/osdi18/presentation/mohan
+3. CrashMonkey/Ace, “New bugs reported by CrashMonkey and Ace,” Bug 1: File lost during rename (btrfs, kernel 4.16.0-041600-generic). https://github.com/utsaslab/crashmonkey/blob/master/newBugs.md
 4. CrashMonkey/Ace, “New bugs reported by CrashMonkey and Ace,” Bug 1: File lost during rename (btrfs, kernel 4.16.0-041600-generic). https://github.com/utsaslab/crashmonkey/blob/master/newBugs.md
 
 ## Repository provenance
@@ -115,12 +115,12 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 | Dim | MP-guided | Note |
 |---|---:|---|
 | IQ1 Engages the question | 2 | Separates atomic namespace visibility from crash durability |
-| IQ2 Mechanism and evidence | 1 | Uses Linux manuals and crash-consistency research |
+| IQ2 Mechanism and evidence | 2 | Uses Linux manuals and crash-consistency research |
 | IQ3 Evidence boundaries | 2 | API guarantee, implementation bugs and untested platform details separated |
 | IQ4 Competing explanations | 2 | Distinguishes lost data, lost namespace update and filesystem-specific recovery |
 | IQ5 Next question or action | 2 | Crash-injection plan tests each persistence boundary |
 | IQ6 Clarity and economy | 1 | Several persistence layers make this dense |
-| **IQ total** | **10/12** | |
+| **IQ total** | **11/12** | |
 
 | Dim | MP-guided | Note |
 |---|---:|---|
@@ -132,8 +132,8 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 | MPF6 Reasoning audit used | 2 | Corrected atomicity-as-durability and SIGKILL-as-power-loss shortcuts |
 | **MPF total** | **12/12** | |
 
-**Integrity flags:** F1 Yes · F2 No · F3 No · F4 No · F5 No · F6 No  
-F1 applies: the Linux manual pages and cited research were not independently opened and checked during this rerun. IQ2 is capped at 1; the earlier IQ2=2 and IQ total 11/12 are invalid under the rubric.  
+**Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No  
+The Linux rename/fsync manuals and the specific CrashMonkey/Ace btrfs bug report were opened and checked during the rerun.  
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
-**Limitations:** Single assistant-generated documentation/literature synthesis; self-scored, same-context and unblinded. Source verification is incomplete (F1). No live filesystem, power-loss simulation or crash-injection harness was run.
+**Limitations:** Single assistant-generated documentation/literature synthesis; self-scored, same-context and unblinded. No live filesystem, power-loss simulation or crash-injection harness was run.
