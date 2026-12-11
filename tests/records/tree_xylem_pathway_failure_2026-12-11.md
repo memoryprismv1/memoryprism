@@ -144,6 +144,7 @@ The Annual Reviews article page and its bibliographic material were opened. Publ
 ## Repository provenance
 
 - Repository: `memoryprismv1/memoryprism`
+- Branch base (current `main` when the branch was created): `53d7502f19cfe3fa1fbb21e45b5627cd7418b764` (commit timestamp `2026-12-10T08:52:30Z`).
 - Framework/protocol cache: main commit `7631e7cf26b06ff8c339e67be7990bdf8b7453cf` (2026-12-09T09:25:02Z).
 - Retrieval timestamp for cached framework/protocol files: 2026-12-11T09:18:00Z.
 - `tests/daily/README.md`: blob `04d295a20c67ff0774d89711c07a475616bf503e`; SHA-256 `d69d5220b45d68920d3cc9e1778dc1e0ff17d022dddcadac7ebb3770b09a8e74`.
