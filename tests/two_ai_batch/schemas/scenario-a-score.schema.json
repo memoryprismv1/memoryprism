@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scenario A independent MP scoring response",
+  "type": "object",
+  "required": ["schema_version","query_id","source_record_id","scorer","overall_score","dimensions","findings","coverage_gaps","verdict"],
+  "properties": {
+    "schema_version": {"const":"1.0"},
+    "query_id": {"type":"string"},
+    "source_record_id": {"type":"string"},
+    "scorer": {"type":"string"},
+    "overall_score": {"type":"object","required":["earned","available"],"properties":{"earned":{"type":"number","minimum":0},"available":{"type":"number","exclusiveMinimum":0}},"additionalProperties":false},
+    "dimensions": {"type":"array","minItems":1,"items":{"type":"object","required":["name","score","max_score","evidence"],"properties":{"name":{"type":"string"},"score":{"type":"number","minimum":0},"max_score":{"type":"number","exclusiveMinimum":0},"evidence":{"type":"array","items":{"type":"string"}},"rationale":{"type":"string"}},"additionalProperties":false}},
+    "findings": {"type":"array","items":{"type":"object","required":["type","statement","source_locator","impact"],"properties":{"type":{"enum":["unsupported_claim","structural_misclassification","omission","reasoning_gap","uncertainty_failure","schema_error","strength","other"]},"statement":{"type":"string"},"source_locator":{"type":"string"},"impact":{"type":"string"},"recommended_check":{"type":"string"}},"additionalProperties":false}},
+    "coverage_gaps": {"type":"array","items":{"type":"string"}},
+    "verdict": {"enum":["strong","adequate","weak","not_assessable"]},
+    "limitations": {"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":false
+}
