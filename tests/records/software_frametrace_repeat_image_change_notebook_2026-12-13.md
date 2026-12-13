@@ -238,3 +238,14 @@ No code was implemented or run for this test. The following are acceptance tests
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **Limitations:** This is an assistant-generated design synthesis, self-scored, same-context and unblinded. No prototype, usability study, benchmark or live image-registration test was run. Product requirements are a constructed scenario, not validated user research.
+
+## Repository provenance
+
+- Repository: `memoryprismv1/memoryprism`
+- Branch base (current `main` when the branch was created): `17f92fbe6891d2b3e31de8e8fa8af1cd7f17518d` (commit timestamp `2026-12-12T09:35:15Z`).
+- Framework/protocol cache: current `main` commit `17f92fbe6891d2b3e31de8e8fa8af1cd7f17518d`; retrieved `2026-12-13T09:23:00Z`.
+- `tests/daily/README.md`: blob `04d295a20c67ff0774d89711c07a475616bf503e`; SHA-256 `d69d5220b45d68920d3cc9e1778dc1e0ff17d022dddcadac7ebb3770b09a8e74`.
+- `tests/daily/SCORING.md`: blob `0b4f359fdeefdcdc55d55b94a94e8c8d801280a3`; SHA-256 `7f5045b4a3912ed1e951a79e6ac0b8b977fb70804074787d6454ab79d9bc9c79`.
+- `skill/memory-prism/SKILL.md`: blob `23ce6795cee602ec2037cdd431ddf81fc8ae5480`; SHA-256 `74e60dd2eaa718bbb01d8fbe8d60b2a7a119c3efd32b0f52c356e5c6283158e4`.
+- `skill/memory-prism/references/checklist.md`: blob `1be28163166ea70104122ab2f3b6ebc73a92f98e`; SHA-256 `2aee3a467798aa9e421947b0771968b745627aff938af59be51d26e3c624e095`.
+- Records and index were created on branch `daily-tests/2026-12-13-assistant-only`; no files on `main` were edited directly.
