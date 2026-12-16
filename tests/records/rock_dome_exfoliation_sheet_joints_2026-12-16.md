@@ -83,7 +83,7 @@ The reasoning audit corrected an overly simple “pressure release makes the lay
 
 ## Sources
 
-1. Martel, S. J. (2017). “Progress in understanding sheeting joints over the past two centuries.” *Journal of Structural Geology* 94, 68–86. [https://doi.org/10.1016/j.jsg.2016.11.003](https://doi.org/10.1016/j.jsg.2016.11.003). Review abstract and conclusions checked.
+1. Martel, S. J. (2017). “Progress in understanding sheeting joints over the past two centuries.” *Journal of Structural Geology* 94, 68–86. [https://doi.org/10.1016/j.jsg.2016.11.003](https://doi.org/10.1016/j.jsg.2016.11.003). Review abstract and highlighted conclusions checked.
 2. Collins, B. D. et al. (2018). “Thermal influences on spontaneous rock dome exfoliation.” *Nature Communications* 9, 762. [https://pmc.ncbi.nlm.nih.gov/articles/PMC5823905/](https://pmc.ncbi.nlm.nih.gov/articles/PMC5823905/). Field observations, instrumentation and measured temperature/stress/deformation relationships checked.
 
 ## Score sheet
@@ -120,5 +120,5 @@ The reasoning audit corrected an overly simple “pressure release makes the lay
 - `tests/daily/SCORING.md`: blob `0b4f359fdeefdcdc55d55b94a94e8c8d801280a3`; SHA-256 `7f5045b4a3912ed1e951a79e6ac0b8b977fb70804074787d6454ab79d9bc9c79`
 - `skill/memory-prism/SKILL.md`: blob `23ce6795cee602ec2037cdd431ddf81fc8ae5480`; SHA-256 `74e60dd2eaa718bbb01d8fbe8d60b2a7a119c3efd32b0f52c356e5c6283158e4`
 - `skill/memory-prism/references/checklist.md`: blob `1be28163166ea70104122ab2f3b6ebc73a92f98e`; SHA-256 `2aee3a467798aa9e421947b0771968b745627aff938af59be51d26e3c624e095`
-- `tests/records/DEVELOPMENT_LOG.md`: blob `946b43a1624ad97475d0c3ced0506ce638054dd9`; SHA-256 recorded in the batch provenance.
+- `tests/records/DEVELOPMENT_LOG.md`: blob `946b43a1624ad97475d0c3ced0506ce638054dd9`; SHA-256 `106d43c5d14d13a8c38455d67760fe4206239cf53ce2e256e0ef0d4e4ea55ef7`.
 - Literature synthesis only; no new field or laboratory experiment was run.
