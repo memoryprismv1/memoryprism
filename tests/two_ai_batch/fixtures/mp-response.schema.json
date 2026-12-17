@@ -1,0 +1,1050 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/memoryprismv1/memoryprism/schema/mp-response.schema.json",
+  "title": "Memory Prism response export",
+  "description": "An array of objects. Most are MP response records: one response from one participant at one stage of a query, in one run. Records sharing a query_id can be mapped across agents, models, runs and stages. The array may also hold optional reference keys (known drivers or planted flaws, to measure what each agent caught) and alignments (which items in different records are about the same point). Participant ids must match an entry in the record's participants list (checked by tooling, not by JSON Schema). A glossary object can travel with the export so readers who don't know MP can read the terms.",
+  "type": "array",
+  "items": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/record"
+      },
+      {
+        "$ref": "#/$defs/reference_key"
+      },
+      {
+        "$ref": "#/$defs/alignment"
+      },
+      {
+        "$ref": "#/$defs/glossary"
+      }
+    ]
+  },
+  "$defs": {
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "status": {
+      "description": "Research status of a finding or claim.",
+      "type": "string",
+      "enum": [
+        "exists",
+        "does_not_exist",
+        "unknown",
+        "inferred"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "published": {
+          "type": "string",
+          "description": "Date the source was published (ISO 8601 if known)."
+        },
+        "data_as_of": {
+          "type": "string",
+          "description": "How fresh the underlying data is, if different from the publication date."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "dataset",
+            "person",
+            "model_knowledge",
+            "other"
+          ]
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Short excerpt of the passage relied on, so the evidence survives broken links. Keep brief."
+        },
+        "locator": {
+          "type": "string",
+          "description": "Page, section, timestamp or line range."
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hash of the source content as retrieved, to show later whether it changed."
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "description": "One structural observation in one MP slot.",
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "True if this needed inference beyond the stated facts."
+        }
+      },
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "structure": {
+      "description": "The MP checklist. Every slot is always present, each with a state.",
+      "type": "object",
+      "required": [
+        "boards",
+        "flows",
+        "accumulation",
+        "ledger",
+        "constraints",
+        "editors",
+        "translators",
+        "p_memory",
+        "working_lines",
+        "audits",
+        "identity",
+        "no_sacred_states"
+      ],
+      "properties": {
+        "boards": {
+          "$ref": "#/$defs/slot",
+          "description": "Where this plays out; nested settings."
+        },
+        "flows": {
+          "$ref": "#/$defs/slot",
+          "description": "What moves, and where it is blocked."
+        },
+        "accumulation": {
+          "$ref": "#/$defs/slot",
+          "description": "What builds up or drains away."
+        },
+        "ledger": {
+          "$ref": "#/$defs/slot",
+          "description": "Costs vs buffers; scale; viability; correction window; lag."
+        },
+        "constraints": {
+          "$ref": "#/$defs/slot",
+          "description": "Hard limits that do not decide."
+        },
+        "editors": {
+          "$ref": "#/$defs/slot",
+          "description": "Who decides or can override, and their incentives."
+        },
+        "translators": {
+          "$ref": "#/$defs/slot",
+          "description": "Signals and interpreters between parts."
+        },
+        "p_memory": {
+          "$ref": "#/$defs/slot",
+          "description": "History or legacy that persists and shapes what happens."
+        },
+        "working_lines": {
+          "$ref": "#/$defs/slot",
+          "description": "Paths that things actually travel."
+        },
+        "audits": {
+          "$ref": "#/$defs/slot",
+          "description": "Checks, detection and correction."
+        },
+        "identity": {
+          "$ref": "#/$defs/slot",
+          "description": "What makes the thing still itself through change."
+        },
+        "no_sacred_states": {
+          "$ref": "#/$defs/slot",
+          "description": "Assumed-fixed states that are actually choices."
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "load_bearing"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "load_bearing": {
+          "type": "boolean",
+          "description": "True if the conclusion fails when this claim is false."
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "description": "A decision made during this query, by the person or the agent. Carry earlier decisions forward so each record holds the full decision history up to its stage.",
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "made_by",
+        "made_at_stage",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "made_by": {
+          "$ref": "#/$defs/participant_id"
+        },
+        "made_at_stage": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "revised",
+            "withdrawn"
+          ]
+        },
+        "supersedes": {
+          "type": "string",
+          "description": "id of the decision this one replaces."
+        },
+        "reason": {
+          "type": "string"
+        },
+        "based_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids of claims or findings this decision rests on."
+        }
+      },
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "record_id",
+        "query_id",
+        "stage",
+        "participants",
+        "responder",
+        "query",
+        "conclusion",
+        "structure",
+        "claims",
+        "decisions",
+        "gaps"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string"
+        },
+        "query_id": {
+          "type": "string",
+          "description": "Shared by every record answering the same query, across agents and stages."
+        },
+        "stage": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 = initial query; 1, 2, ... = later stages."
+        },
+        "stage_label": {
+          "type": "string",
+          "enum": [
+            "initial",
+            "follow_up",
+            "revision",
+            "final"
+          ]
+        },
+        "parent_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Records this one builds on."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "query": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "asked_by": {
+              "$ref": "#/$defs/participant_id"
+            },
+            "material_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Sources or files given with the query."
+            }
+          },
+          "additionalProperties": false
+        },
+        "conclusion": {
+          "type": "object",
+          "required": [
+            "text",
+            "confidence"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            }
+          },
+          "additionalProperties": false
+        },
+        "lenses_used": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "boards",
+              "audits",
+              "identity",
+              "flow_under_constraint",
+              "working_lines",
+              "no_sacred_states",
+              "accumulation_patterns"
+            ]
+          }
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        },
+        "gaps": {
+          "description": "What was not checked. Required, so silence is visible.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "why_unchecked": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "flip_conditions": {
+          "description": "Facts that would change the conclusion if false.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "claim_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "outcome_call": {
+          "description": "Optional, for event or stress analyses.",
+          "type": "object",
+          "properties": {
+            "entity_fate": {
+              "type": "string",
+              "enum": [
+                "survives_intact",
+                "survives_damaged",
+                "fails"
+              ]
+            },
+            "spread": {
+              "type": "string",
+              "enum": [
+                "contained",
+                "spreads_to_similar",
+                "systemic"
+              ]
+            },
+            "intervention": {
+              "type": "string",
+              "enum": [
+                "none",
+                "private",
+                "public"
+              ]
+            },
+            "who_pays": {
+              "type": "string"
+            },
+            "speed": {
+              "type": "string",
+              "enum": [
+                "minutes",
+                "hours",
+                "days",
+                "weeks",
+                "months",
+                "years"
+              ]
+            },
+            "next_bet": {
+              "type": "string"
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            }
+          },
+          "additionalProperties": false
+        },
+        "next_question": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "audit": {
+          "description": "Filled in by whoever checks the record.",
+          "type": "object",
+          "properties": {
+            "checked_by": {
+              "$ref": "#/$defs/participant_id"
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "verified_claim_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "failed_claim_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "approval_reason": {
+              "type": "string",
+              "description": "Why the person said yes: what they checked and what they accepted unchecked."
+            }
+          },
+          "additionalProperties": false
+        },
+        "schema_version": {
+          "type": "string",
+          "const": "1.3"
+        },
+        "participants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/participant"
+          },
+          "description": "Everyone present in the conversation up to this stage, human or AI."
+        },
+        "responder": {
+          "type": "object",
+          "required": [
+            "participant_id",
+            "method"
+          ],
+          "properties": {
+            "participant_id": {
+              "$ref": "#/$defs/participant_id"
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "mp",
+                "plain",
+                "other"
+              ]
+            },
+            "mp_version": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "run": {
+          "type": "object",
+          "description": "Conditions for comparing models on the same parameters.",
+          "properties": {
+            "run_id": {
+              "type": "string"
+            },
+            "condition_id": {
+              "type": "string",
+              "description": "Same value = same input, prompt and access. Only compare records that share a condition_id."
+            },
+            "run_index": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Repeat number for the same model and condition (to measure run-to-run variation)."
+            },
+            "prompt_sha256": {
+              "type": "string"
+            },
+            "input_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Inputs given, in the order presented."
+            },
+            "input_order_randomised": {
+              "type": "boolean"
+            },
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "web_access": {
+              "type": "boolean"
+            },
+            "saw_other_responses": {
+              "type": "boolean",
+              "description": "True if this responder saw other participants' answers before responding."
+            },
+            "blind_label": {
+              "type": "string",
+              "description": "Label shown to scorers instead of the model name."
+            }
+          },
+          "additionalProperties": false
+        },
+        "object_type": {
+          "const": "record"
+        },
+        "reasoning_steps": {
+          "description": "How the claims connect to the conclusion: each step goes from earlier items to a result. Lets a reader follow 'A and B, so C'.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from",
+              "to",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "from": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                },
+                "description": "ids of claims, findings, assumptions or earlier steps used."
+              },
+              "to": {
+                "type": "string",
+                "description": "id of what this step produces: a later step, a claim, a decision, or 'conclusion'."
+              },
+              "text": {
+                "type": "string",
+                "description": "The step in plain words."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "deduction",
+                  "inference",
+                  "estimate",
+                  "judgment",
+                  "analogy"
+                ],
+                "description": "How strong the link is: deduction is strongest, analogy weakest."
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidence"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "assumptions": {
+          "description": "Things taken as given without checking. Different from gaps: gaps are known unknowns; assumptions are used as if true.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "why_assumed": {
+                "type": "string"
+              },
+              "impact_if_false": {
+                "type": "string"
+              },
+              "checkable": {
+                "type": "boolean",
+                "description": "Could this be checked with more time or access?"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "alternatives": {
+          "description": "Options or explanations considered and not chosen, so later readers don't re-walk ruled-out paths.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "rejected",
+                  "parked",
+                  "still_open"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "description": "Why it was rejected or parked."
+              },
+              "based_on": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "participant": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "human",
+            "ai"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "description": "Open vocabulary, e.g. owner, asker, reviewer, expert, solver, scorer, designer."
+        },
+        "model": {
+          "type": "string",
+          "description": "For AI participants: model name and version."
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model_family": {
+          "type": "string",
+          "description": "For AI participants. Same-family models may share blind spots; use when judging independence."
+        }
+      },
+      "additionalProperties": false
+    },
+    "participant_id": {
+      "type": "string",
+      "description": "An id from the record's participants list."
+    },
+    "slot": {
+      "description": "One MP checklist slot. 'nothing_found' (checked, empty) is different from 'not_checked' (skipped), so silence is visible.",
+      "type": "object",
+      "required": [
+        "state",
+        "findings"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "found",
+            "nothing_found",
+            "not_checked",
+            "not_applicable"
+          ]
+        },
+        "findings": {
+          "$ref": "#/$defs/findings"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "found"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "nothing_found",
+                  "not_checked",
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "reference_key": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "schema_version",
+        "key_id",
+        "query_id",
+        "items"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "reference_key"
+        },
+        "schema_version": {
+          "const": "1.3"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "query_id": {
+          "type": "string"
+        },
+        "built_by": {
+          "$ref": "#/$defs/participant_id"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/participant"
+          }
+        },
+        "built_without_seeing_records": {
+          "type": "boolean"
+        },
+        "frozen_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the key was fixed, before any agent ran if possible."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "visibility": {
+                "type": "string",
+                "enum": [
+                  "obvious",
+                  "hidden"
+                ]
+              },
+              "planted": {
+                "type": "boolean",
+                "description": "True if deliberately inserted as a test flaw."
+              },
+              "slot": {
+                "type": "string",
+                "description": "MP slot this item belongs to, if any."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "alignment": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "schema_version",
+        "alignment_id",
+        "query_id",
+        "kind",
+        "members"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "alignment"
+        },
+        "schema_version": {
+          "const": "1.3"
+        },
+        "alignment_id": {
+          "type": "string"
+        },
+        "query_id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "convergent",
+            "unique",
+            "disagreement",
+            "missed_by_all"
+          ],
+          "description": "convergent: several agents raised it. unique: one agent only. disagreement: incompatible readings. missed_by_all: in the key, raised by no agent."
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "item_id"
+            ],
+            "properties": {
+              "record_id": {
+                "type": "string"
+              },
+              "item_id": {
+                "type": "string",
+                "description": "id of a finding, claim or decision inside that record."
+              },
+              "match": {
+                "type": "string",
+                "enum": [
+                  "full",
+                  "partial"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "key_item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aligned_by": {
+          "$ref": "#/$defs/participant_id"
+        },        "independent_count_note": {
+          "type": "string",
+          "description": "Agreement count is not proof; note shared model family or shared inputs."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "glossary": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "schema_version",
+        "terms"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "glossary"
+        },
+        "schema_version": {
+          "const": "1.3"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "term",
+              "plain_meaning"
+            ],
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "plain_meaning": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

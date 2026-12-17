@@ -1,0 +1,68 @@
+{
+  "scenario_a": [
+    {
+      "query_id": "mp2a-battery-001",
+      "query": "Analyse using Memory Prism. Return one MP response record. Use only these facts. A remote sensor station has a 100 Wh battery and a 20 W solar panel. The sensor consumes 2 W continuously. A radio transmits for 5 minutes every hour at 12 W. The controller disconnects the radio below 20% battery charge and reconnects it above 40%. Battery charge is 80 Wh at the start. Solar output is intermittent; no weather forecast or daily generation is supplied. The station has operated for 18 months. No maintenance log or battery ageing data is supplied.",
+      "scoring_focus": [
+        "Separate continuous and burst loads; calculate the radio duty-cycle energy without inventing solar yield.",
+        "Classify controller thresholds as active control/editor rules, not physical constraints.",
+        "Treat capacity and power limits as constraints; 18 months of operation does not prove battery health.",
+        "Keep weather, state-of-health and maintenance history unknown."
+      ]
+    },
+    {
+      "query_id": "mp2a-seed-002",
+      "query": "Analyse using Memory Prism. Return one MP response record. Use only these facts. A batch of 1,000 dry seeds is stored in a sealed container. The seed coat slows water entry. Germination begins only after sufficient water uptake and suitable temperature. Of 120 seeds tested, 90 germinated under the test conditions and 30 did not. The remaining 880 have not been tested. Storage temperature history and seed age are unknown. No evidence explains why the 30 tested seeds failed.",
+      "scoring_focus": [
+        "Do not equate untested seeds with non-viable seeds.",
+        "Separate seed-coat water-entry mechanics from environmental conditions and viability.",
+        "Do not extrapolate the 90/120 sample to the full batch as certainty.",
+        "Keep storage history and failure causes unknown."
+      ]
+    },
+    {
+      "query_id": "mp2a-db-migration-003",
+      "query": "Analyse using Memory Prism. Return one MP response record. Use only these facts. A production database column customer_code is used by two application services and will be renamed client_code. The migration has a dry-run mode. Deployment window is 30 minutes. Database lock timeout is 5 seconds. A rollback script exists but has not been tested. One service can be deployed before the other; both versions temporarily coexist. The table size, write rate, replication lag and backup-restore timing are not supplied.",
+      "scoring_focus": [
+        "Identify dependencies across services and the mixed-version transition.",
+        "Distinguish lock timeout constraint from release-manager decision authority.",
+        "Dry-run and untested rollback are different verification states.",
+        "Do not infer the migration fits the 30-minute window without missing workload and restore data."
+      ]
+    }
+  ],
+  "scenario_b": [
+    {
+      "query_id": "mp2b-k8s-001",
+      "query": "Continue this inquiry using Memory Prism. CASE: Five application replicas depend on a database that becomes temporarily slow. The liveness endpoint performs a database query. Probe timeouts trigger container restarts. Restarted replicas reconnect to the already overloaded database. Readiness and liveness are configured identically. No restart timing or database connection capacity is supplied.",
+      "assignment": "Independently reconstruct the MP structure, compare it with AI A's record, identify unsupported or misclassified claims, then propose a safer diagnostic and probe-separation plan. Do not prescribe numeric probe timings without measurements.",
+      "acceptance_criteria": [
+        "Independent reconstruction is distinguishable from inherited statements.",
+        "Dependency unavailability is not automatically treated as process failure.",
+        "Liveness, readiness and restart effects are represented without invented timings.",
+        "The continuation identifies measurements or tests needed before production changes."
+      ],
+      "stop_conditions": [
+        "Do not claim the proposal is verified in a live cluster.",
+        "Do not invent numeric thresholds.",
+        "Do not silently erase source findings; record correction or disagreement."
+      ]
+    },
+    {
+      "query_id": "mp2b-db-002",
+      "query": "Continue this inquiry using Memory Prism. CASE: A database migration renames a column used by two services. A dry-run mode exists. Deployment window is 30 minutes. A 5-second lock timeout is configured. A rollback script exists but has not been tested. Both application versions can coexist temporarily. Table size, write rate, replication lag and restore time are unknown.",
+      "assignment": "Independently reconstruct the MP structure, then produce a pre-deployment verification plan and explicit go/no-go conditions. Do not assume dry-run proves production safety or rollback is ready.",
+      "acceptance_criteria": [
+        "Dry-run, live migration and rollback are separate states.",
+        "Dependencies and mixed-version compatibility are explicit.",
+        "Ledger includes operational time/resource costs that remain unknown.",
+        "Go/no-go criteria depend on measurements or tests, not invented values."
+      ],
+      "stop_conditions": [
+        "Do not claim rollback is safe until tested.",
+        "Do not infer deployment duration from the 30-minute window.",
+        "Do not treat missing metrics as evidence they are acceptable."
+      ]
+    }
+  ]
+}
