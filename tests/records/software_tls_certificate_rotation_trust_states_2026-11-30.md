@@ -132,7 +132,7 @@ A diagnostic implementation test would use multiple service replicas and clients
 **Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No.  
 **Difference claimed?** No comparison condition was run.
 
-**SCORES:** IQ_mp=11/12; MPF=11/12; scorer=self; blind=no
+SCORES: IQ_mp=11/12; MPF=11/12; scorer=self; blind=no
 
 ## Repository provenance
 

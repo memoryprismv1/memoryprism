@@ -1,0 +1,657 @@
+[
+  {
+    "object_type": "record",
+    "schema_version": "1.3",
+    "record_id": "dsm-a-s0",
+    "query_id": "dsm-2026-11-26",
+    "stage": 0,
+    "stage_label": "initial",
+    "participants": [
+      {
+        "id": "owner",
+        "kind": "human",
+        "role": "owner"
+      },
+      {
+        "id": "ai-a",
+        "kind": "ai",
+        "role": "solver",
+        "model": "claude-opus-5-5",
+        "provider": "Anthropic",
+        "model_family": "claude"
+      }
+    ],
+    "responder": {
+      "participant_id": "ai-a",
+      "method": "mp",
+      "mp_version": "checklist-v1.1"
+    },
+    "run": {
+      "condition_id": "dsm-c1",
+      "run_index": 1,
+      "input_ids": [],
+      "web_access": true,
+      "saw_other_responses": false,
+      "input_order_randomised": false,
+      "blind_label": "X"
+    },
+    "query": {
+      "text": "Design a deep-sea nodule mining machine using parts borrowed from animals.",
+      "asked_by": "owner"
+    },
+    "conclusion": {
+      "text": "A swarm of small, soft, hovering foragers that pick nodules one at a time and float loads up without a riser.",
+      "confidence": "medium"
+    },
+    "structure": {
+      "boards": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "b1",
+            "text": "Abyssal plain at ~4,500 m; soft mud; slow ecosystem.",
+            "status": "exists"
+          }
+        ]
+      },
+      "flows": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "accumulation": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "a1",
+            "text": "Redeposited sediment builds up on neighbouring nodule fields.",
+            "status": "exists",
+            "source_ids": [
+              "s2"
+            ]
+          }
+        ]
+      },
+      "ledger": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "l1",
+            "text": "Seabed recovery takes decades; the machine cannot repay that cost.",
+            "status": "exists",
+            "confidence": "high",
+            "source_ids": [
+              "s1"
+            ]
+          }
+        ]
+      },
+      "constraints": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "editors": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "e1",
+            "text": "Seabed authority rules unfinished; US permit rule issued Jan 2026.",
+            "status": "exists"
+          }
+        ]
+      },
+      "translators": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "p_memory": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "working_lines": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "w1",
+            "text": "The plume travels along the seabed under its own weight.",
+            "status": "exists",
+            "source_ids": [
+              "s2"
+            ]
+          }
+        ]
+      },
+      "audits": {
+        "state": "nothing_found",
+        "findings": []
+      },
+      "identity": {
+        "state": "nothing_found",
+        "findings": []
+      },
+      "no_sacred_states": {
+        "state": "not_checked",
+        "findings": []
+      }
+    },
+    "claims": [
+      {
+        "id": "cl1",
+        "text": "Hovering collectors avoid most of the plume source.",
+        "load_bearing": true,
+        "status": "inferred",
+        "confidence": "medium",
+        "source_ids": [
+          "s2"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "id": "d1",
+        "text": "Use a swarm, not a single large collector.",
+        "made_by": "ai-a",
+        "made_at_stage": 0,
+        "status": "active",
+        "based_on": [
+          "cl1",
+          "w1"
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "text": "Energy per tonne, swarm vs riser.",
+        "why_unchecked": "Needs nodule density and duty-cycle numbers."
+      }
+    ],
+    "flip_conditions": [
+      {
+        "text": "Buoyancy shuttles cost far more energy per tonne than a riser.",
+        "claim_id": "cl1"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "44-year recovery study",
+        "published": "2025",
+        "kind": "primary",
+        "excerpt": "Mining scars remain sharply defined after 44 years.",
+        "locator": "Results",
+        "retrieved_at": "2026-11-26T09:30:00+05:30"
+      },
+      {
+        "id": "s2",
+        "title": "Patania II plume measurements",
+        "published": "2022",
+        "kind": "primary"
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "as1",
+        "text": "Battery energy density at depth is close to surface values.",
+        "why_assumed": "No deep-sea battery data checked.",
+        "impact_if_false": "Shuttle range shrinks; more trips per tonne.",
+        "checkable": true
+      }
+    ],
+    "reasoning_steps": [
+      {
+        "id": "rs1",
+        "from": [
+          "w1",
+          "b1"
+        ],
+        "to": "cl1",
+        "text": "The plume comes from contact with the soft mud, so a collector that never touches the mud removes most of it.",
+        "kind": "inference",
+        "confidence": "medium"
+      },
+      {
+        "id": "rs2",
+        "from": [
+          "cl1",
+          "l1"
+        ],
+        "to": "d1",
+        "text": "Many small hovering units can pick selectively and avoid contact, which a single heavy collector cannot.",
+        "kind": "judgment"
+      },
+      {
+        "id": "rs3",
+        "from": [
+          "d1",
+          "as1"
+        ],
+        "to": "conclusion",
+        "text": "A hovering swarm with buoyancy lift is the design, pending the energy check.",
+        "kind": "judgment"
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "alt1",
+        "text": "Single tracked collector with a riser pipe.",
+        "status": "rejected",
+        "reason": "Tracks plough soft mud and create the plume; the riser is a large fixed cost.",
+        "based_on": [
+          "w1"
+        ]
+      },
+      {
+        "id": "alt2",
+        "text": "Walking robot on sea-pig-style legs.",
+        "status": "parked",
+        "reason": "No robot copy found; hovering already exists."
+      }
+    ]
+  },
+  {
+    "object_type": "record",
+    "schema_version": "1.3",
+    "record_id": "dsm-b-s0",
+    "query_id": "dsm-2026-11-26",
+    "stage": 0,
+    "stage_label": "initial",
+    "participants": [
+      {
+        "id": "owner",
+        "kind": "human",
+        "role": "owner"
+      },
+      {
+        "id": "ai-b",
+        "kind": "ai",
+        "role": "solver",
+        "model": "other-model-x",
+        "provider": "Other",
+        "model_family": "other"
+      }
+    ],
+    "responder": {
+      "participant_id": "ai-b",
+      "method": "plain"
+    },
+    "run": {
+      "condition_id": "dsm-c1",
+      "run_index": 1,
+      "input_ids": [],
+      "web_access": true,
+      "saw_other_responses": false,
+      "input_order_randomised": false,
+      "blind_label": "Y"
+    },
+    "query": {
+      "text": "Design a deep-sea nodule mining machine using parts borrowed from animals.",
+      "asked_by": "owner"
+    },
+    "conclusion": {
+      "text": "A tracked collector with octopus-style grippers and a riser pipe.",
+      "confidence": "medium"
+    },
+    "structure": {
+      "boards": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "flows": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "accumulation": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "ledger": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "constraints": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "c1",
+            "text": "High pressure at depth.",
+            "status": "exists"
+          }
+        ]
+      },
+      "editors": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "translators": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "p_memory": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "working_lines": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "audits": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "identity": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "no_sacred_states": {
+        "state": "not_checked",
+        "findings": []
+      }
+    },
+    "claims": [
+      {
+        "id": "cl1",
+        "text": "Riser pipes are proven at 4,500 m.",
+        "load_bearing": true,
+        "status": "exists",
+        "confidence": "high"
+      }
+    ],
+    "decisions": [
+      {
+        "id": "d1",
+        "text": "Use a riser pipe.",
+        "made_by": "ai-b",
+        "made_at_stage": 0,
+        "status": "active",
+        "based_on": [
+          "cl1"
+        ]
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "object_type": "record",
+    "schema_version": "1.3",
+    "record_id": "dsm-a-s1",
+    "query_id": "dsm-2026-11-26",
+    "stage": 1,
+    "stage_label": "follow_up",
+    "parent_record_ids": [
+      "dsm-a-s0"
+    ],
+    "participants": [
+      {
+        "id": "owner",
+        "kind": "human",
+        "role": "owner"
+      },
+      {
+        "id": "ai-a",
+        "kind": "ai",
+        "role": "solver",
+        "model": "claude-opus-5-5",
+        "provider": "Anthropic",
+        "model_family": "claude"
+      }
+    ],
+    "responder": {
+      "participant_id": "ai-a",
+      "method": "mp",
+      "mp_version": "checklist-v1.1"
+    },
+    "query": {
+      "text": "Use two devices: a scout that samples and leaves a marker; send the miner only after lab confirmation.",
+      "asked_by": "owner"
+    },
+    "conclusion": {
+      "text": "Scout first, miner second. Parts exist separately; an integrated scout is not found.",
+      "confidence": "medium"
+    },
+    "structure": {
+      "boards": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "flows": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "accumulation": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "ledger": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "l2",
+            "text": "A cheap scout trip protects the expensive miner trip.",
+            "status": "inferred"
+          }
+        ]
+      },
+      "constraints": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "editors": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "e2",
+            "text": "The lab result decides go or no-go.",
+            "status": "inferred"
+          }
+        ]
+      },
+      "translators": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "p_memory": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "working_lines": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "audits": {
+        "state": "found",
+        "findings": [
+          {
+            "id": "au1",
+            "text": "Sampling before mining is a check before the big spend.",
+            "status": "exists"
+          }
+        ]
+      },
+      "identity": {
+        "state": "not_checked",
+        "findings": []
+      },
+      "no_sacred_states": {
+        "state": "not_checked",
+        "findings": []
+      }
+    },
+    "claims": [
+      {
+        "id": "cl3",
+        "text": "Acoustic seabed markers rated to 7,000 m exist off the shelf.",
+        "load_bearing": true,
+        "status": "exists",
+        "confidence": "high",
+        "source_ids": [
+          "s3"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "id": "d1",
+        "text": "Use a swarm, not a single large collector.",
+        "made_by": "ai-a",
+        "made_at_stage": 0,
+        "status": "active"
+      },
+      {
+        "id": "d2",
+        "text": "Add a scout stage before mining.",
+        "made_by": "owner",
+        "made_at_stage": 1,
+        "status": "active",
+        "reason": "Confirm a site is worth a return visit first."
+      }
+    ],
+    "gaps": [
+      {
+        "text": "Whether one small sample represents a whole site.",
+        "why_unchecked": "Nodule cover varies over short distances."
+      }
+    ],
+    "sources": [
+      {
+        "id": "s3",
+        "title": "Sonardyne Marker 6 datasheet",
+        "kind": "primary"
+      }
+    ],
+    "audit": {
+      "checked_by": "owner",
+      "verified_claim_ids": [
+        "cl3"
+      ],
+      "approved": true,
+      "approval_reason": "Marker spec checked; sample representativeness accepted as an open gap."
+    }
+  },
+  {
+    "object_type": "reference_key",
+    "schema_version": "1.3",
+    "key_id": "dsm-key1",
+    "query_id": "dsm-2026-11-26",
+    "built_by": "owner",
+    "built_without_seeing_records": true,
+    "items": [
+      {
+        "id": "k1",
+        "text": "Sediment plume spreads along the seabed.",
+        "visibility": "hidden",
+        "slot": "working_lines"
+      },
+      {
+        "id": "k2",
+        "text": "Recovery takes decades.",
+        "visibility": "obvious",
+        "slot": "ledger"
+      }
+    ]
+  },
+  {
+    "object_type": "alignment",
+    "schema_version": "1.3",
+    "alignment_id": "al1",
+    "query_id": "dsm-2026-11-26",
+    "kind": "unique",
+    "summary": "Plume travel along the seabed.",
+    "members": [
+      {
+        "record_id": "dsm-a-s0",
+        "item_id": "w1",
+        "match": "full"
+      }
+    ],
+    "key_id": "dsm-key1",
+    "key_item_ids": [
+      "k1"
+    ],
+    "aligned_by": "owner"
+  },
+  {
+    "object_type": "alignment",
+    "schema_version": "1.3",
+    "alignment_id": "al2",
+    "query_id": "dsm-2026-11-26",
+    "kind": "disagreement",
+    "summary": "Riser pipe vs no riser.",
+    "members": [
+      {
+        "record_id": "dsm-a-s0",
+        "item_id": "d1"
+      },
+      {
+        "record_id": "dsm-b-s0",
+        "item_id": "d1"
+      }
+    ],
+    "aligned_by": "owner",
+    "independent_count_note": "Different model families; same inputs."
+  },
+  {
+    "object_type": "glossary",
+    "schema_version": "1.3",
+    "terms": [
+      {
+        "term": "board",
+        "plain_meaning": "The setting or arena where things play out.",
+        "slot": "boards"
+      },
+      {
+        "term": "flows",
+        "plain_meaning": "What moves, and where it gets blocked.",
+        "slot": "flows"
+      },
+      {
+        "term": "accumulation",
+        "plain_meaning": "What builds up or drains away over time.",
+        "slot": "accumulation"
+      },
+      {
+        "term": "ledger",
+        "plain_meaning": "Costs compared with buffers; whether it can pay its way.",
+        "slot": "ledger"
+      },
+      {
+        "term": "constraints",
+        "plain_meaning": "Hard limits that don't make decisions.",
+        "slot": "constraints"
+      },
+      {
+        "term": "editors",
+        "plain_meaning": "Who decides or can override, and why.",
+        "slot": "editors"
+      },
+      {
+        "term": "translators",
+        "plain_meaning": "Signals and interpreters between parts.",
+        "slot": "translators"
+      },
+      {
+        "term": "p_memory",
+        "plain_meaning": "History or legacy that persists and shapes what happens.",
+        "slot": "p_memory"
+      },
+      {
+        "term": "working_lines",
+        "plain_meaning": "The paths things actually travel.",
+        "slot": "working_lines"
+      },
+      {
+        "term": "audits",
+        "plain_meaning": "Checks that detect and correct.",
+        "slot": "audits"
+      },
+      {
+        "term": "identity",
+        "plain_meaning": "What keeps a thing itself through change.",
+        "slot": "identity"
+      },
+      {
+        "term": "no_sacred_states",
+        "plain_meaning": "Things assumed fixed that are actually choices.",
+        "slot": "no_sacred_states"
+      }
+    ]
+  }
+]

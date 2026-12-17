@@ -70,4 +70,4 @@ The physical landscape retains a history, but this does not imply that a river s
 
 **Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No.  
 **Difference claimed:** No baseline or comparison condition was run.  
-**SCORES:** IQ=11/12; MPF=10/12; scorer=self; blind=no.
+SCORES: IQ=11/12; MPF=10/12; scorer=self; blind=no

@@ -143,3 +143,5 @@ The output evolved from a maintenance checklist into a representation of machine
 The strongest result was not that Memory Prism generated paperwork. It was that it repeatedly exposed what must remain connected for a machine to remain viable: architecture, constraints, flows and resources, history, observations, interventions, dependencies, evidence and unfinished obligations.
 
 The framework did not need to become a maintenance framework to do this. It supplied a way to construct the inquiry; machine-specific knowledge supplied the mechanisms, limits and evidence.
+
+SCORES: IQ=na/12; scorer=none; blind=no

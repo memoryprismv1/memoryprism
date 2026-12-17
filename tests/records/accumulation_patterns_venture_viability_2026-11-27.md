@@ -131,3 +131,4 @@ Freeze the initial diagnosis before revealing the historical outcome. Then compa
 
 This record preserves the conceptual exchange and assistant-generated exploratory interpretations. It does **not** preserve a complete source pack for Homejoy, Katerra or Grab/Uber, nor does it claim that the earlier conversational analysis was an independently executed Memory Prism instance. Before these cases are used as scored historical validation tests, create source-grounded pre-outcome packets and separate outcome evidence packs. Do not use the retrospective facts to contaminate the blind inquiry.
 
+SCORES: IQ=na/12; scorer=none; blind=no

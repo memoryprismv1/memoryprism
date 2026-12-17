@@ -118,3 +118,5 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **Limitations:** Single assistant-generated documentation synthesis; self-scored, same-context and unblinded. No live PostgreSQL instance, workload or fault injection.
+
+SCORES: IQ=11/12; MPF=12/12; scorer=self; blind=no
