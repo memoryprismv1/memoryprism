@@ -98,3 +98,5 @@ Compare wild type and selected clock/starch-metabolism mutants under (a) normal 
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **Limitations:** Single assistant-generated literature synthesis; self-scored, same-context and unblinded. No new plant experiment or independent baseline.
+
+SCORES: IQ=11/12; MPF=12/12; scorer=self; blind=no

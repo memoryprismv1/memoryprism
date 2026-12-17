@@ -34,6 +34,14 @@ Memory Prism supports **person-led, assistant-led and mixed inquiry**.
 
 In every mode, answers stay in plain language so effort goes into thinking, not decoding jargon. Guidance for person-led use: [person-led use](skill/memory-prism/references/person-led.md).
 
+## Audit and verification
+
+AI produces more analysis than anyone can check line by line. If a person can't check the reasoning, it isn't verified, only trusted.
+
+Memory Prism's structural questions give AI reasoning a **paper trail**: the same short set of checks every time (what moves, what builds up, who decides, what it costs, what limits it, how fresh the data is). A person can audit that record in minutes, without reading everything the AI read. A JSON export format carries the record between people, agents and tools: [schema](schema/mp-response.schema.json).
+
+In fully blind tests, AI using Memory Prism reached the same conclusions as AI using plain reasoning. **Same answers, plus an audit trail.** Details: [Audit and verification](docs/audit-and-verification.md).
+
 ## What the tests show so far
 
 The repository holds 80+ test records across biology, materials, machines, software, infrastructure, ocean engineering and finance. Early tests suggest strengths in:
@@ -41,6 +49,7 @@ The repository holds 80+ test records across biology, materials, machines, softw
 - **Deconstruction:** identifying what matters in a system, what it depends on and where vulnerabilities may lie.
 - **Viability reviews:** checking whether a paper design can meet its own operating costs before it is built.
 - **Numbers and procedures:** exact values and step order remain weaker and need domain sources.
+- **AI finds the first-level cause with or without MP, and different models miss the same deeper links.** They circle the same narrow path. MP pushes them a step further, into who pays and what follows. Its clearest value with AI is the checkable record. (Tests across five AI models, Nov–Dec 2026.)
 - **Structural diagnosis, not prediction.** Given a setup under stress, MP can help show where the load sits and how it might give way under stated conditions. It does not predict triggers, timing or people's choices. It is an X-ray, not a crystal ball.
 
 These are emerging patterns in the test records, not established performance claims. Most records are single runs and self-scored; a few are isolated and blind-scored. Read them as evidence in progress, not proof. Index: [development log](tests/records/DEVELOPMENT_LOG.md).
@@ -54,6 +63,7 @@ These are emerging patterns in the test records, not established performance cla
 | See the seven optional lenses | [The seven lenses](docs/seven-lenses.md) |
 | Use it without over-applying it | [How to use Memory Prism](docs/using-memory-prism.md) |
 | Use it with an AI assistant | [Skill package](skill/README.md) · [Person-led use](skill/memory-prism/references/person-led.md) |
+| Make AI reasoning checkable | [Audit and verification](docs/audit-and-verification.md) · [Export schema](schema/mp-response.schema.json) |
 | See what it found in practice | [Test records](tests/records/DEVELOPMENT_LOG.md) · [Finance structure test](tests/records/finance-structure-blind-test-2026-11-29.md) · [Session findings](docs/session-findings-2026-11-26.md) |
 | Run or score the tests | [Tests](tests/README.md) · [Daily protocol](tests/daily/README.md) · [Scoring](tests/daily/SCORING.md) |
 | Check what was verified against the sources | [Checklist verification](docs/checklist-verification.md) |

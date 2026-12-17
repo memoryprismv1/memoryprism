@@ -83,4 +83,4 @@ The health endpoint is a Translator: it turns selected observations into a signa
 
 **Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No.  
 **Difference claimed:** No baseline or comparison condition was run.  
-**SCORES:** IQ=11/12; MPF=11/12; scorer=self; blind=no.
+SCORES: IQ=11/12; MPF=11/12; scorer=self; blind=no

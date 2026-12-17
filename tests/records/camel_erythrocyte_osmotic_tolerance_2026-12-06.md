@@ -85,3 +85,5 @@ This is an ordered summary of observable research decisions, not a verbatim inte
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **Limitations:** Single assistant-generated literature synthesis; self-scored, same-context and unblinded. No new animal experiment; 2023 mechanical comparison checked via indexed abstract, not full text.
+
+SCORES: IQ=11/12; MPF=12/12; scorer=self; blind=no

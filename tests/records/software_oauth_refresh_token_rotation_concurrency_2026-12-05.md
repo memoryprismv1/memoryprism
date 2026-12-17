@@ -120,3 +120,5 @@ Record accepted/rejected requests, active family token, revocation, client-held 
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **Limitations:** Standards-grounded assistant-generated scenario; self-scored, same-context and unblinded. No live authorization server, concurrency test or fault injection.
+
+SCORES: IQ=11/12; MPF=12/12; scorer=self; blind=no

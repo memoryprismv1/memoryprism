@@ -123,3 +123,5 @@ This collection provides additional examples of MP being used to organise struct
 It does **not** establish predictive accuracy, universal reliability or superiority over an unassisted analysis. The second batch's historical checks were retrospective and the interaction was not blind. A stronger future evaluation would freeze an evidence packet before outcome disclosure, keep the outcome record separate, and have independent reviewers assess whether the structural diagnosis identifies the relevant mechanisms without being given the historical answer.
 
 No change to the Memory Prism framework, skill, checklist or core doctrine is proposed by this record.
+
+SCORES: IQ=na/12; scorer=none; blind=no

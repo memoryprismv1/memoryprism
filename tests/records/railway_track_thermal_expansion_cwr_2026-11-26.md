@@ -93,7 +93,7 @@ The Ledger mapping needs care. The rail's elastic strain energy is a physical en
 
 **Difference claimed?** No comparison condition was run.
 
-**SCORES:** IQ_mp=8/12; MPF=7/12; scorer=self; blind=no
+SCORES: IQ_mp=8/12; MPF=7/12; scorer=self; blind=no
 
 ## Repository provenance
 
