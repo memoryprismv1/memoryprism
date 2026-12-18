@@ -84,11 +84,12 @@ This is a literature synthesis, not a new cave survey or experiment. The 2021 gl
 
 ## Sources
 
+- Beck, B. F. (1980), *An Introduction to Caves and Cave Exploring in Georgia*, Georgia Geologic Survey, especially the carbonate dissolution and speleothem sections. https://epd.georgia.gov/document/publication/gg-5-introduction-caves-and-cave-exploring-georgia-1980/download
+- Forti, P. & Springer, G. S. (2020), “Genesis and evolution of the square soda straws of Dry Cave, West Virginia, USA.” The paper distinguishes the hollow soda-straw stage from later external-film thickening and labels its unusual square-straw mechanism speculative. https://ohioopen.library.ohio.edu/geology-oapub/1
 - Baker, A. et al. (2021), “The Properties of Annually Laminated Stalagmites—A Global Synthesis,” *Reviews of Geophysics*. https://doi.org/10.1029/2020RG000722
 - Parmentier, J. et al. (2019), “A drop does not fall in a straight line: a rationale for the width of stalagmites,” *Proceedings of the Royal Society A*. https://doi.org/10.1098/rspa.2019.0556
 - Sherwin, C. M. & Baldini, J. U. L. (2011), “Cave air and hydrological controls on prior calcite precipitation and stalagmite growth rates: Implications for palaeoclimate reconstructions using speleothems,” *Geochimica et Cosmochimica Acta*. https://doi.org/10.1016/j.gca.2011.04.020
-- “Impacts of cave air ventilation and in-cave prior calcite precipitation on Golgotha Cave dripwater chemistry, southwest Australia” (2015), *Quaternary Science Reviews*. https://www.sciencedirect.com/science/article/pii/S0277379115300111
-- “U-series dating of soda straw stalactites from excavated deposits: method development and application to Blanche Cave, Naracoorte, South Australia” (2011). https://www.sciencedirect.com/science/article/abs/pii/S0305440311003943
+- Faimon, J. et al. (2024), “Corrosion of calcite speleothems in epigenic caves of Moravian Karst (Czech Republic),” *Environmental Earth Sciences*. https://doi.org/10.1007/s12665-024-11449-w
 
 ## Score sheet
 
