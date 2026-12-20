@@ -164,12 +164,12 @@ SCORES: IQ_mp=11/12; MPF=11/12; scorer=self; blind=no
 
 | Cached file at main commit | Git blob SHA | SHA-256 |
 |---|---|---|
-| `tests/daily/README.md` | `04d295a20c67ff0774d89711c07a475616bf503e` | `c04237f3135a6d45c17df95e40572f1bb940d49bb75ed2082721584fc4bfb641` |
-| `tests/daily/SCORING.md` | `0b4f359fdeefdcdc55d55b94a94e8c8d801280a3` | `3e3d049c149ae4ed1938abd7cc08cedd63db3e1157fee675923c52e28b0e1e55` |
-| `tests/records/DEVELOPMENT_LOG.md` | `6b5d2169e4f7c6400e08083af94cba5a2008442d` | `c45be8f3a78115c5cc5596a5b6413da528069f6551d81b459f8eb1878afe2e72` |
-| `skill/memory-prism/SKILL.md` | `23ce6795cee602ec2037cdd431ddf81fc8ae5480` | `9e4aba512ec8fb9c51d70ce9c8d5309f7576155a4ee5fbe11f3a62d9fd6d4aca` |
-| `skill/memory-prism/references/checklist.md` | `1be28163166ea70104122ab2f3b6ebc73a92f98e` | `a933cb8af0d7fcbaf7f3a33188c63a5c3b0f38127a956601188eba5cf3d812d6` |
-| `tests/records/mast_seeding_tree_synchrony_2026-12-19.md` | `3b632cc4939445140c871480071ef4a0b1ccf635` | `685c78b1f31129246bb73cbfc099eea095383078f12e8c9c4bef6cb1de40a5f6` |
-| `tests/records/software_github_actions_concurrency_queue_semantics_2026-12-19.md` | `9115fbd619e714b9c104cbd26ea84e4303557d52` | `89e11caba8bb9b0f459d6c105da634964fe709997af93008bc6846da9131e988` |
+| `tests/daily/README.md` | `04d295a20c67ff0774d89711c07a475616bf503e` | `d69d5220b45d68920d3cc9e1778dc1e0ff17d022dddcadac7ebb3770b09a8e74` |
+| `tests/daily/SCORING.md` | `0b4f359fdeefdcdc55d55b94a94e8c8d801280a3` | `7f5045b4a3912ed1e951a79e6ac0b8b977fb70804074787d6454ab79d9bc9c79` |
+| `tests/records/DEVELOPMENT_LOG.md` | `6b5d2169e4f7c6400e08083af94cba5a2008442d` | `not independently verified` |
+| `skill/memory-prism/SKILL.md` | `23ce6795cee602ec2037cdd431ddf81fc8ae5480` | `74e60dd2eaa718bbb01d8fbe8d60b2a7a119c3efd32b0f52c356e5c6283158e4` |
+| `skill/memory-prism/references/checklist.md` | `1be28163166ea70104122ab2f3b6ebc73a92f98e` | `2aee3a467798aa9e421947b0771968b745627aff938af59be51d26e3c624e095` |
+| `tests/records/mast_seeding_tree_synchrony_2026-12-19.md` | `3b632cc4939445140c871480071ef4a0b1ccf635` | `not independently verified` |
+| `tests/records/software_github_actions_concurrency_queue_semantics_2026-12-19.md` | `9115fbd619e714b9c104cbd26ea84e4303557d52` | `not independently verified` |
 
-The topic index was checked through 19 December 2026. These are assistant-generated single-condition inquiries. No live river measurements, storage service, upload, or fault-injection test was run.
+SHA-256 is reused only for four unchanged files whose Git blob SHAs match the previously verified cache. For the updated development log and the two latest records, the Git blob SHA is recorded but SHA-256 is marked unavailable rather than guessed. The topic index was checked through 19 December 2026. These are assistant-generated single-condition inquiries. No live river measurements, storage service, upload, or fault-injection test was run.
