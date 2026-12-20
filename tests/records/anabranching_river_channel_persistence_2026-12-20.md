@@ -35,6 +35,8 @@ Why do some rivers maintain several persistent channels rather than one dominant
 | Flow | Water and sediment moving through and between channels |
 | P-Memory | Persistent bars, islands and channel geometry shaped by earlier flows |
 | Ledger | Energy available to move sediment and the material required to maintain banks and islands |
+| Accumulation Patterns | Sediment deposited into bars, islands and channel fills; repeated deposition can build structures that divide or redirect flow |
+| Legacy | Inherited channel traces, abandoned or partly abandoned channels, and stabilised islands/banks that persist after the formative flow or depositional episode and constrain later channel development |
 
 ## Post-research update — what changed
 
@@ -66,6 +68,15 @@ The same study describes island formation by floodplain avulsion, within-channel
 A remote-sensing study of 20 large rivers identified low water-surface slopes and wide floodplains as major broad-scale controls associated with anabranching, with substrate lithology, permafrost and upland sedimentation also contributing. This broadens the pre-research model: local bank strength and vegetation are not enough to explain the global distribution. <Cite refs={["turn854744search5"]}/>
 
 A theoretical and field-comparison study of channel loops treats each loop as a bifurcation that partitions water and sediment between two branches, followed by a confluence. Its results show that whether both branches remain open depends on reach-scale bankfull properties and loop geometry, rather than on channel count alone. <Cite refs={["turn854744search1"]}/>
+
+## Missing MP dimensions corrected
+
+The first inventory omitted two relevant concepts:
+
+- **Accumulation Patterns:** sediment is not only transported through the reach. It accumulates into bars, islands and channel fills. These are built structures with consequences for later flow partitioning. Accumulation is therefore distinct from Flow (movement of water and sediment) and Ledger (the resources and energy available for transport and maintenance). The amount and location of deposited material matter, not simply the presence of sediment in motion.
+- **Legacy:** inherited channel traces, abandoned or partly abandoned channels, and stabilised islands or banks can outlast the particular flood, avulsion or depositional episode that formed them. Once stabilised, these features may become constraints on later flow and avulsion. This is a candidate mapping at reach scale; the persistence and hydraulic influence of each inherited feature must be established in a particular river rather than assumed.
+
+This correction changes the structural account: the reach is shaped not only by current flow and sediment transport, but by what earlier processes accumulated and left behind. The original pre-research snapshot is unchanged; these are post-research MP mappings, not additions retroactively attributed to the initial reasoning.
 
 ## Findings
 
@@ -107,11 +118,11 @@ The Magela Creek evidence is site-specific and based on a field study from the e
 | IQ6 Clarity and economy | 1 | The taxonomy and multi-scale mechanisms add necessary but noticeable density. |
 | **IQ total** | **10/12** | |
 | MPF1 Inventory first and concrete | 2 | Inventory and pre-research snapshot precede source-derived interpretation. |
-| MPF2 Proportionate selection | 2 | Only concepts that map onto the actual physical system are included. |
+| MPF2 Proportionate selection | 1 | The original inventory omitted relevant Accumulation and Legacy dimensions; this correction supplies them. |
 | MPF3 Concept fidelity | 2 | Constraints, Flow, P-Memory and Ledger remain distinct. |
 | MPF4 No unsupported mechanism | 2 | No editor, translator or audit is invented. |
 | MPF5 Source use | 2 | Checklist consulted; framework concepts are applied selectively and domain claims are sourced. |
-| MPF6 Reasoning audit used | 1 | Research caused a visible correction: formation routes were added and separated from persistence; no independent audit was run. |
+| MPF6 Reasoning audit used | 1 | Research first separated formation routes from persistence; the later inventory audit also exposed omitted Accumulation and Legacy dimensions. No independent audit was run. |
 | **MPF total** | **11/12** | |
 
 **Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No  
