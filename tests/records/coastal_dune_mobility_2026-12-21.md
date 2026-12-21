@@ -37,7 +37,7 @@ Why do some coastal dunes migrate while others remain fixed?
 
 Coastal dune mobility is not a property of wind speed alone. Wind must be strong enough to move grains, but transport also depends on whether suitable dry sand is available and whether the beach provides a sufficient fetch. Moisture increases grain cohesion and suppresses transport. Vegetation and other roughness elements slow near-surface wind and trap grains. Beach width and nearshore sediment processes therefore influence inland dune behaviour.
 
-A global review of 176 coastal dunes found sediment supply, wind and vegetation recurring as drivers of mobility, alongside human activity. It also found uncertainty about their relative importance at global scale. The drivers interact; no single factor is a universal explanation.
+A global review of 176 coastal dunes found a worldwide trend toward stabilisation: 93% of reviewed sites showed loss of bare-sand area, associated with increased vegetation cover and urbanisation. The authors judged human intervention dominant at most sites, with climate and storms also important, especially where human activity was limited. This corrects an overly natural-process-only reading of the initial model: land use, dune-stabilisation projects and coastal construction can alter mobility by changing vegetation and sediment supply.
 
 Vegetation is both a stabiliser and a dune-building mechanism: it catches transported sand, while roots help bind the deposit. Removing vegetation can increase mobility, but the effect depends on wind direction and season. Existing dune shape also changes local airflow and deposition, so the current landscape is not a blank surface.
 
