@@ -130,7 +130,7 @@ The HTML Living Standard specifies interoperable scheduling behaviour but does n
 | **IQ total** | **11/12** | |
 | MPF1 Inventory first and concrete | 2 | Concrete event-loop entities and scheduling constraints precede interpretation. |
 | MPF2 Proportionate selection | 2 | Inventory is limited to concepts that clarify scheduling, queued work and resource use. |
-| MPF3 Concept fidelity | 2 | Flow, retained queued state and the time ledger remain distinct. |
+| MPF3 Concept fidelity | 2 | Callback Flow, the accumulated pending-work backlog, retained application state and the execution-time Ledger remain distinct. |
 | MPF4 No unsupported mechanism | 2 | No fictional editor, audit or translator is introduced. |
 | MPF5 Source use | 2 | The current checklist and concept map inform selective use; scheduling claims follow the standard. |
 | MPF6 Reasoning audit used | 1 | The audit produced a material correction: a short callback chain is not necessarily a yield; no independent audit was run. |
