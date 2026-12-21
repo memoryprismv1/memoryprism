@@ -106,7 +106,7 @@ The principal mechanism paper uses Akatsuki observations focused on the cloud la
 | **IQ total** | **11/12** | |
 | MPF1 Inventory first and concrete | 2 | Concrete planetary, atmospheric and transport features precede interpretation. |
 | MPF2 Proportionate selection | 2 | Only concepts that materially clarify the circulation problem are included. |
-| MPF3 Concept fidelity | 2 | Flow, accumulated circulation history and energy ledger are kept distinct; angular momentum is not mistaken for energy. |
+| MPF3 Concept fidelity | 2 | Angular-momentum transport (Flow), its resulting spatial concentration (Accumulation), inherited circulation structure (P-Memory) and the energy ledger are kept distinct; angular momentum is not mistaken for energy. |
 | MPF4 No unsupported mechanism | 2 | No ungrounded editor, audit or translator is introduced. |
 | MPF5 Source use | 2 | Checklist and concept distinctions are applied selectively; domain claims are sourced. |
 | MPF6 Reasoning audit used | 1 | The audit led to a visible correction: the initial global model was narrowed to altitude- and latitude-dependent mechanisms; no independent audit was run. |
