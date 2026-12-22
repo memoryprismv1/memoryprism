@@ -105,3 +105,17 @@ Build a corpus containing precomposed/decomposed accents, width variants, case-f
 **Difference claimed?** No comparison condition; no performance difference claimed.
 
 **What was not done:** No production database, application or concurrent-registration test was run. This is a standards-grounded design analysis.
+
+
+## Retrieval provenance
+
+- Current main commit: `040bcb00dd2bd0df63690e3cd3371b88ad93a3d6`
+- Main commit timestamp: 2026-12-21T08:53:06Z
+- Source retrieval timestamp: 2026-12-22T08:11:42.272Z
+- Current-main source blobs:
+  - `tests/records/DEVELOPMENT_LOG.md`: `cedcf91b77a249c8b01f8799f238c336e54e0c2c`
+  - `tests/daily/README.md`: `04d295a20c67ff0774d89711c07a475616bf503e`
+  - `tests/daily/SCORING.md`: `0b4f359fdeefdcdc55d55b94a94e8c8d801280a3`
+  - `skill/memory-prism/SKILL.md`: `23ce6795cee602ec2037cdd431ddf81fc8ae5480`
+  - `skill/memory-prism/references/checklist.md`: `1be28163166ea70104122ab2f3b6ebc73a92f98e`
+- SHA-256: not computed. These files were fetched through the GitHub connector but were not downloaded into a local chat file cache in this run; no SHA-256 values are claimed.
