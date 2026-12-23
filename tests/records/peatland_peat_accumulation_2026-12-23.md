@@ -109,7 +109,9 @@ A useful next comparison would pair peatlands with similar climate but contrasti
 - Source retrieval date: 2026-12-23
 - Current-main source blobs:
   - `tests/records/DEVELOPMENT_LOG.md`: `34e133420cdc643763657994a050d462ac980ea0`
-  - `tests/daily/SCORING.md`: `[fetch metadata pending]`
+  - `tests/daily/README.md`: `04d295a20c67ff0774d89711c07a475616bf503e`
+  - `tests/daily/SCORING.md`: `0b4f359fdeefdcdc55d55b94a94e8c8d801280a3`
   - `skill/memory-prism/SKILL.md`: `23ce6795cee602ec2037cdd431ddf81fc8ae5480`
+  - `skill/memory-prism/references/checklist.md`: `1be28163166ea70104122ab2f3b6ebc73a92f98e`
   - `skill/memory-prism/references/concepts.md`: `707a93e2c593ae29ccccd0102a60fa0752af2b37`
 - SHA-256: not computed; no SHA-256 value is claimed.
