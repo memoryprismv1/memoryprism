@@ -78,9 +78,9 @@ A diagnostic experiment would measure floral temperature, volatile emission, pol
 | MPF2 Proportionate selection | 2 | Only useful concepts included. |
 | MPF3 Concept fidelity | 2 | Constraints, Flow, P-Memory and Ledger remain distinct. |
 | MPF4 No unsupported mechanism | 2 | No editor, audit or intention invented. |
-| MPF5 Source use | n/a | No Memory Prism definitional claim required. |
+| MPF5 Source use | 2 | Consulted the current Memory Prism skill and checklist; interpretation follows the source. |
 | MPF6 Reasoning audit used | 1 | Kept functions species-specific; no major alternative response tested. |
-| **MPF total** | **9/10** | |
+| **MPF total** | **11/12** | |
 
 **Integrity flags:** F1 No · F2 No · F3 No · F4 No · F5 No · F6 No  
 **Difference claimed?** No comparison condition; no performance difference claimed.
